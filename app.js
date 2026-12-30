@@ -13,6 +13,10 @@
     project: document.getElementById("view-project")
   };
 
+  const PLACEHOLDER_TITLE = "更新中 | Updating";
+  const PLACEHOLDER_INLINE = "更新中 / Updating";
+  const PLACEHOLDER_SUMMARY = "作品资料更新中，敬请期待。\n\nProject details are currently being updated.";
+
   let activeFilter = "ALL";
   let lightboxItems = [];
   let lightboxIndex = 0;
@@ -165,7 +169,12 @@
   // Project Card Rendering (with Dual-Image / Hover-Video Swap)
   // ------------------------------------------------------------------------
   function createProjectCard(p) {
-    const primarySrc = resolveMedia(p.cover, p.title);
+    const displayTitle = (p.title || "").trim() || PLACEHOLDER_TITLE;
+    const displayCat = (p.category || "").trim() || PLACEHOLDER_INLINE;
+    const displayYear = (p.year || "").trim() || PLACEHOLDER_INLINE;
+    const primarySrc = p.cover
+      ? resolveMedia(p.cover, displayTitle)
+      : resolveMedia("placeholder:noir-horizon", "更新中 / UPDATING");
     const hasHoverVideo = Boolean(p.hoverVideo);
     const hasHoverImg = Boolean(p.hoverCover);
 
@@ -173,7 +182,7 @@
     if (hasHoverVideo) {
       hoverEl = `<video class="media-hover" muted loop playsinline preload="none"><source src="${escapeHtml(p.hoverVideo)}" type="video/mp4" /></video>`;
     } else if (hasHoverImg) {
-      hoverEl = `<img class="media-hover" src="${escapeHtml(resolveMedia(p.hoverCover, p.category))}" alt="${escapeHtml(p.title)}" loading="lazy" />`;
+      hoverEl = `<img class="media-hover" src="${escapeHtml(resolveMedia(p.hoverCover, displayCat))}" alt="${escapeHtml(displayTitle)}" loading="lazy" />`;
     }
 
     const hasVideo = Boolean(p.videoUrl || p.hoverVideo || (Array.isArray(p.videoUrls) && p.videoUrls.length));
@@ -182,13 +191,13 @@
     return `
       <a class="project-card" href="#project/${encodeURIComponent(p.id)}" data-project-id="${escapeHtml(p.id)}">
         <div class="card-media">
-          <img class="media-primary" src="${escapeHtml(primarySrc)}" alt="${escapeHtml(p.title)}" loading="lazy" />
+          <img class="media-primary" src="${escapeHtml(primarySrc)}" alt="${escapeHtml(displayTitle)}" loading="lazy" />
           ${hoverEl}
           ${badge}
         </div>
         <div class="card-meta">
-          <h3 class="card-title">${escapeHtml(p.title)}</h3>
-          <p class="card-sub">${escapeHtml(p.category)}, ${escapeHtml(p.year)}</p>
+          <h3 class="card-title">${escapeHtml(displayTitle)}</h3>
+          <p class="card-sub">${escapeHtml(displayCat)}, ${escapeHtml(displayYear)}</p>
         </div>
       </a>
     `;
@@ -332,23 +341,34 @@
     const prev = idx > 0 ? data.projects[idx - 1] : null;
     const next = idx < data.projects.length - 1 ? data.projects[idx + 1] : null;
 
+    const displayTitle = (p.title || "").trim() || PLACEHOLDER_TITLE;
+    const displayCat = (p.category || "").trim() || PLACEHOLDER_INLINE;
+    const displayYear = (p.year || "").trim() || PLACEHOLDER_INLINE;
+    const displaySummary = (p.summary || "").trim() || PLACEHOLDER_SUMMARY;
+
     const specsHtml = Object.entries(p.specs || {})
       .map(
         ([k, v]) => `
         <div class="spec-row">
           <div class="spec-label">${escapeHtml(k)}</div>
-          <div>${escapeHtml(v)}</div>
+          <div>${escapeHtml((String(v || "").trim()) || PLACEHOLDER_INLINE)}</div>
         </div>
       `
       )
       .join("");
 
-    const gallery = p.gallery && p.gallery.length ? p.gallery : [{ src: p.cover, caption: p.title, wide: true }];
+    const gallery = p.gallery && p.gallery.length
+      ? p.gallery
+      : [{
+          src: p.cover || "placeholder:noir-horizon",
+          caption: p.cover ? displayTitle : "更新中 / Updating",
+          wide: true
+        }];
     const galleryHtml = gallery
       .map(
         (img, i) => `
         <figure class="gallery-item ${img.wide ? "wide" : ""}" data-gal-idx="${i}" data-wide="${img.wide ? "true" : "false"}">
-          <img src="${escapeHtml(resolveMedia(img.src, img.caption || p.title))}" alt="${escapeHtml(img.caption || p.title)}" />
+          <img src="${escapeHtml(resolveMedia(img.src, img.caption || displayTitle))}" alt="${escapeHtml(img.caption || displayTitle)}" />
           ${img.caption ? `<figcaption>${escapeHtml(img.caption)}</figcaption>` : ""}
         </figure>
       `
@@ -367,9 +387,9 @@
       <a href="#artworks" class="back-link">&larr; Back to Artworks</a>
       <div class="detail-head">
         <div>
-          <h1 class="detail-title">${escapeHtml(p.title)}</h1>
-          <p class="detail-meta-line">${escapeHtml(p.category)}, ${escapeHtml(p.year)}</p>
-          <p class="detail-summary">${escapeHtml(p.summary)}</p>
+          <h1 class="detail-title">${escapeHtml(displayTitle)}</h1>
+          <p class="detail-meta-line">${escapeHtml(displayCat)}, ${escapeHtml(displayYear)}</p>
+          <p class="detail-summary">${escapeHtml(displaySummary)}</p>
         </div>
         <div class="detail-specs">${specsHtml}</div>
       </div>

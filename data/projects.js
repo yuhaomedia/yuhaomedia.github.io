@@ -8,9 +8,9 @@
 window.PORTFOLIO_DATA = {
   site: {
     brand: "YU HAO",
-    title: "YU HAO 尉浩 — Media Artist",
+    title: "YU HAO 尉浩 — Intermedia Artist",
     heroTitle: "YU HAO 尉浩",
-    heroSubtitle: "Media Artist · Virtual Image & Installation · Hangzhou",
+    heroSubtitle: "Intermedia Artist · Virtual Image & Installation · Hangzhou",
     heroVideo: "",
     heroPoster: "assets/images/p01_1.webp",
     email: "zunyuyu@gmail.com",

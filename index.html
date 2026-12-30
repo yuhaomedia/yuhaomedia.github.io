@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YUHAO — Digital &amp; Media Artist</title>
+  <meta name="description" content="Personal portfolio of visual art, 3D films, and interactive installations." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Top Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="#home" class="brand" id="brandName">YUHAO</a>
+      <nav class="main-nav" id="mainNav" aria-label="Main Navigation">
+        <a href="#artworks" data-route="artworks">ARTWORKS</a>
+        <a href="#play" data-route="play">PLAY</a>
+        <a href="#about" data-route="about">ABOUT</a>
+      </nav>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Fullscreen Nav -->
+  <div class="mobile-nav" id="mobileNav" aria-hidden="true">
+    <a href="#home" data-route="home">HOME</a>
+    <a href="#artworks" data-route="artworks">ARTWORKS</a>
+    <a href="#play" data-route="play">PLAY</a>
+    <a href="#about" data-route="about">ABOUT</a>
+  </div>
+
+  <!-- Main Content Container -->
+  <main id="app">
+    <!-- HOME VIEW -->
+    <section class="view view-home" id="view-home">
+      <!-- Hero Section -->
+      <div class="hero" id="heroSection">
+        <div class="hero-media" id="heroMedia"></div>
+        <div class="hero-scrim"></div>
+        <div class="hero-content">
+          <h1 class="hero-title" id="heroTitle">FEEL THE LIGHT</h1>
+          <p class="hero-subtitle" id="heroSubtitle">Digital Art Creator · Visual &amp; 3D Media</p>
+        </div>
+        <button class="scroll-cue" id="scrollCue" aria-label="Scroll to featured projects">
+          <span>FEATURED PROJECTS</span>
+          <span class="scroll-line"></span>
+        </button>
+      </div>
+
+      <!-- Featured Projects -->
+      <div class="section-wrap" id="featuredSection">
+        <div class="section-head">
+          <h2 class="section-label">FEATURED PROJECTS</h2>
+          <a href="#artworks" class="section-link">ALL ARTWORKS &rarr;</a>
+        </div>
+        <div class="project-grid" id="featuredGrid"></div>
+      </div>
+    </section>
+
+    <!-- ARTWORKS ARCHIVE VIEW -->
+    <section class="view view-artworks" id="view-artworks" hidden>
+      <div class="page-wrap">
+        <div class="page-header">
+          <h1 class="page-title">ARTWORKS</h1>
+          <div class="filter-bar" id="artworkFilters"></div>
+        </div>
+        <div class="project-grid" id="artworksGrid"></div>
+      </div>
+    </section>
+
+    <!-- PLAY / EXPERIMENTS VIEW -->
+    <section class="view view-play" id="view-play" hidden>
+      <div class="page-wrap">
+        <div class="page-header">
+          <h1 class="page-title">PLAY</h1>
+          <p class="page-desc" id="playDesc">Visual studies, shader experiments, motion sketches, and work-in-progress loops.</p>
+        </div>
+        <div class="play-grid" id="playGrid"></div>
+      </div>
+    </section>
+
+    <!-- ABOUT VIEW -->
+    <section class="view view-about" id="view-about" hidden>
+      <div class="page-wrap about-wrap" id="aboutContent"></div>
+    </section>
+
+    <!-- PROJECT DETAIL VIEW -->
+    <section class="view view-project" id="view-project" hidden>
+      <div class="page-wrap project-detail-wrap" id="projectDetail"></div>
+    </section>
+  </main>
+
+  <!-- Image Lightbox -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Image Viewer">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close">&times;</button>
+    <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous">&lsaquo;</button>
+    <figure class="lightbox-figure">
+      <img id="lightboxImg" src="" alt="" />
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure>
+    <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next">&rsaquo;</button>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-left">
+        <p class="footer-copy" id="footerCopy">Copyright &copy; 2026 YUHAO</p>
+        <a class="footer-email" id="footerEmail" href="mailto:hello@example.com">hello@example.com</a>
+      </div>
+      <div class="footer-socials" id="footerSocials"></div>
+      <button class="back-to-top" id="backToTop">Back to Top &uarr;</button>
+    </div>
+  </footer>
+
+  <script src="data/projects.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

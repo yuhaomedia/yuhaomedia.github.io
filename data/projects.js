@@ -36,6 +36,48 @@ window.PORTFOLIO_DATA = {
   },
   "projects": [
     {
+      "id": "work-mya94efe",
+      "title": "生成枯山水 | Generating Karesansui",
+      "category": "VIDEO",
+      "year": "2026",
+      "featured": false,
+      "cover": "assets/images/生成枯山水-work-mya94efe/cover-crop-82d2e9.webp",
+      "hoverCover": "assets/images/生成枯山水-work-mya94efe/hover-crop-9dd065.webp",
+      "hoverVideo": "",
+      "videoUrl": "",
+      "summary": "作品资料更新中，敬请期待。\n\nProject details are currently being updated.",
+      "specs": {
+        "Medium": "更新中 / Updating",
+        "Materials": "更新中 / Updating",
+        "Dimensions": "更新中 / Updating",
+        "Year": "2026"
+      },
+      "gallery": [
+        {
+          "src": "assets/images/生成枯山水-work-mya94efe/微信图片_20261230152023_224_5-01.webp",
+          "caption": "",
+          "wide": true
+        },
+        {
+          "src": "assets/images/生成枯山水-work-mya94efe/微信图片_20261230152023_225_5.webp",
+          "caption": "",
+          "wide": true
+        },
+        {
+          "src": "assets/images/生成枯山水-work-mya94efe/微信图片_20261230152023_226_5.webp",
+          "caption": "",
+          "wide": true
+        },
+        {
+          "src": "assets/images/生成枯山水-work-mya94efe/微信图片_20261230152023_232_5-01.webp",
+          "caption": "",
+          "wide": true
+        }
+      ],
+      "coverSource": "assets/images/生成枯山水-work-mya94efe/微信图片_20261230152023_224_5.webp",
+      "hoverCoverSource": "assets/images/生成枯山水-work-mya94efe/微信图片_20261230152023_232_5.webp"
+    },
+    {
       "id": "stilt-floor-coordinates",
       "title": "架空层坐标 | Stilt Floor Coordinates",
       "category": "INSTALLATION",
@@ -901,7 +943,7 @@ window.PORTFOLIO_DATA = {
   "about": {
     "name": "YU HAO 尉浩",
     "role": "数字艺术家 · 现生活、工作于浙江杭州",
-    "portrait": "assets/images/site/3b93a3118f3db2a0ac6e71a0eb20af9d.webp",
+    "portrait": "assets/images/site/portrait-crop-fafa54.webp",
     "bio": "尉浩，以虚拟影像为主要创作媒介的千禧世代创作者，中国美术学院跨媒体艺术学院硕士。现生活、工作于浙江杭州。\n\n他的创作聚焦南方城市化进程的个人具身体验，以及其中加速发生的消逝与联结关系。其作品表达了艺术家自身经验遭遇普遍现状时产生的对抗性关系，包括时空间感知、个体与集体的差异，以及互联网语境下的叙事失调。",
     "exhibitions": [
       {
@@ -1030,6 +1072,7 @@ window.PORTFOLIO_DATA = {
         "year": "Awards",
         "text": "第十四届北京国际电影节 AIGC 单元最佳视效奖 · MIT AI Filmmaking Hackathon Best Creative Usage of AI Award"
       }
-    ]
+    ],
+    "portraitSource": "assets/images/site/3b93a3118f3db2a0ac6e71a0eb20af9d.webp"
   }
 };

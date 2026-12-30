@@ -590,24 +590,39 @@ button {
 }
 
 .detail-gallery {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  display: flex;
+  flex-direction: column;
   gap: 24px;
+}
+
+.gallery-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  width: 100%;
+}
+
+.gallery-row.solo-portrait {
+  justify-content: center;
+}
+
+.gallery-row.solo-portrait .gallery-item {
+  flex: 0 1 640px;
+  max-width: 100%;
 }
 
 .gallery-item {
   margin: 0;
+  min-width: 0;
+  flex: 1 1 0%;
   cursor: zoom-in;
   overflow: hidden;
   border: 1px solid var(--border);
   background: var(--bg-elevated);
 }
 
-.gallery-item.wide {
-  grid-column: 1 / -1;
-}
-
 .gallery-item img {
+  display: block;
   width: 100%;
   height: auto;
   transition: transform 0.6s var(--ease);
@@ -621,6 +636,7 @@ button {
   padding: 10px 14px;
   font-size: 12px;
   color: var(--text-muted);
+  line-height: 1.5;
 }
 
 .detail-pager {
@@ -857,9 +873,18 @@ button {
 @media (max-width: 900px) {
   .project-grid,
   .detail-head,
-  .detail-gallery,
   .about-grid {
     grid-template-columns: 1fr;
+  }
+
+  .gallery-row {
+    flex-direction: column;
+  }
+
+  .gallery-row .gallery-item,
+  .gallery-row.solo-portrait .gallery-item {
+    flex: 1 1 auto !important;
+    width: 100%;
   }
 
   .play-grid {

@@ -347,8 +347,8 @@
     const galleryHtml = gallery
       .map(
         (img, i) => `
-        <figure class="gallery-item ${img.wide ? "wide" : ""}" data-gal-idx="${i}">
-          <img src="${escapeHtml(resolveMedia(img.src, img.caption || p.title))}" alt="${escapeHtml(img.caption || p.title)}" loading="lazy" />
+        <figure class="gallery-item ${img.wide ? "wide" : ""}" data-gal-idx="${i}" data-wide="${img.wide ? "true" : "false"}">
+          <img src="${escapeHtml(resolveMedia(img.src, img.caption || p.title))}" alt="${escapeHtml(img.caption || p.title)}" />
           ${img.caption ? `<figcaption>${escapeHtml(img.caption)}</figcaption>` : ""}
         </figure>
       `
@@ -374,7 +374,7 @@
         <div class="detail-specs">${specsHtml}</div>
       </div>
       ${videosHtml}
-      <div class="detail-gallery">${galleryHtml}</div>
+      <div class="detail-gallery" id="detailGallery">${galleryHtml}</div>
       <div class="detail-pager">
         ${
           prev
@@ -395,6 +395,121 @@
     }));
     el.querySelectorAll(".gallery-item").forEach((fig) => {
       fig.addEventListener("click", () => openLightbox(lbList, Number(fig.dataset.galIdx)));
+    });
+
+    setupDynamicGallery(el.querySelector(".detail-gallery"));
+  }
+
+  function setupDynamicGallery(container) {
+    if (!container) return;
+    const items = Array.from(container.querySelectorAll(".gallery-item"));
+    if (!items.length) return;
+
+    let rafId = null;
+
+    function getRatio(fig) {
+      const img = fig.querySelector("img");
+      if (img && img.naturalWidth > 0 && img.naturalHeight > 0) {
+        return img.naturalWidth / img.naturalHeight;
+      }
+      return 1.5;
+    }
+
+    function packBuffer(buf, rows) {
+      let i = 0;
+      while (i < buf.length) {
+        const rem = buf.length - i;
+        if (rem === 3) {
+          const sum3 = buf[i].ratio + buf[i + 1].ratio + buf[i + 2].ratio;
+          if (sum3 <= 4.8) {
+            rows.push(buf.slice(i, i + 3));
+            i += 3;
+            continue;
+          }
+        }
+        if (rem >= 3) {
+          const sum3 = buf[i].ratio + buf[i + 1].ratio + buf[i + 2].ratio;
+          if (sum3 <= 2.7) {
+            rows.push(buf.slice(i, i + 3));
+            i += 3;
+            continue;
+          }
+        }
+        if (rem >= 2) {
+          rows.push(buf.slice(i, i + 2));
+          i += 2;
+        } else {
+          rows.push([buf[i]]);
+          i += 1;
+        }
+      }
+    }
+
+    function layout() {
+      rafId = null;
+      const entries = items.map((fig) => ({
+        fig,
+        ratio: getRatio(fig),
+        wide: fig.dataset.wide === "true"
+      }));
+
+      const rows = [];
+      let buf = [];
+      for (const entry of entries) {
+        if (entry.wide || entry.ratio >= 2.2) {
+          if (buf.length) {
+            packBuffer(buf, rows);
+            buf = [];
+          }
+          rows.push([entry]);
+        } else {
+          buf.push(entry);
+        }
+      }
+      if (buf.length) {
+        packBuffer(buf, rows);
+      }
+
+      const frag = document.createDocumentFragment();
+      for (const row of rows) {
+        const rowEl = document.createElement("div");
+        rowEl.className = "gallery-row";
+
+        if (row.length === 1) {
+          const { fig, ratio } = row[0];
+          if (ratio < 0.9) {
+            rowEl.classList.add("solo-portrait");
+            fig.style.flex = "";
+          } else {
+            fig.style.flex = "1 1 100%";
+          }
+          rowEl.appendChild(fig);
+        } else {
+          for (const { fig, ratio } of row) {
+            fig.style.flex = `${ratio.toFixed(4)} 1 0%`;
+            rowEl.appendChild(fig);
+          }
+        }
+
+        frag.appendChild(rowEl);
+      }
+
+      container.innerHTML = "";
+      container.appendChild(frag);
+    }
+
+    function scheduleLayout() {
+      if (rafId !== null) return;
+      rafId = requestAnimationFrame(layout);
+    }
+
+    layout();
+
+    items.forEach((fig) => {
+      const img = fig.querySelector("img");
+      if (img && !img.complete) {
+        img.addEventListener("load", scheduleLayout, { once: true });
+      }
     });
   }
 

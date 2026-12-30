@@ -239,27 +239,96 @@ window.PORTFOLIO_DATA = {
     },
 
     {
-      id: "good-night-objects",
-      title: "折叠 · 微风轻拂 · 三更 · 无线雨 | Good Night Objects",
+      id: "fold",
+      title: "折叠 | Fold",
       category: "GOOD NIGHT 2026",
       year: "2026",
       featured: false,
       cover: "assets/images/p32_1.webp",
-      hoverCover: "assets/images/p33_1.webp",
+      hoverCover: "",
       hoverVideo: "",
       videoUrl: "",
       summary:
-        "《雨夜安寝 GOOD NIGHT》系列中的实体装置与机械装置组作，包括《折叠 Fold》（不锈钢信报箱、显示屏）、《微风轻拂 Wind》（不锈钢信报箱、风管机、塑料风车）、《三更 Midnight》（不锈钢风琴罩、旧陶瓷摆件、工厂模型、机械装置）与《无线雨 Wireless Rain》（无线信号发射器，“本网络为天气网络，不提供稳定高速互联网服务”）。",
+        "《雨夜安寝 GOOD NIGHT》系列装置作品。",
       specs: {
-        Works: "折叠 Fold / 微风轻拂 Wind / 三更 Midnight / 无线雨 Wireless Rain",
-        Medium: "机械装置、影像信报箱、无线信号发射器",
+        Medium: "影像装置 / Video Installation",
+        Materials: "不锈钢信报箱、显示屏",
+        Dimensions: "34 × 16 × 14 cm",
+        Series: "《雨夜安寝 GOOD NIGHT》系列",
         Year: "2026"
       },
       gallery: [
-        { src: "assets/images/p32_1.webp", caption: "折叠 Fold · 不锈钢信报箱、显示屏 · 34 × 16 × 14 cm", wide: false },
-        { src: "assets/images/p33_1.webp", caption: "微风轻拂 Wind · 不锈钢信报箱、风管机、塑料风车 · 36 × 16 × 14 cm", wide: false },
+        { src: "assets/images/p32_1.webp", caption: "折叠 Fold · 不锈钢信报箱、显示屏 · 34 × 16 × 14 cm", wide: true }
+      ]
+    },
+
+    {
+      id: "wind",
+      title: "微风轻拂 | Wind",
+      category: "GOOD NIGHT 2026",
+      year: "2026",
+      featured: false,
+      cover: "assets/images/p33_1.webp",
+      hoverCover: "",
+      hoverVideo: "",
+      videoUrl: "",
+      summary:
+        "《雨夜安寝 GOOD NIGHT》系列装置作品。",
+      specs: {
+        Medium: "机械装置 / Kinetic Installation",
+        Materials: "不锈钢信报箱、风管机、塑料风车",
+        Dimensions: "36 × 16 × 14 cm",
+        Series: "《雨夜安寝 GOOD NIGHT》系列",
+        Year: "2026"
+      },
+      gallery: [
+        { src: "assets/images/p33_1.webp", caption: "微风轻拂 Wind · 不锈钢信报箱、风管机、塑料风车 · 36 × 16 × 14 cm", wide: true }
+      ]
+    },
+
+    {
+      id: "midnight",
+      title: "三更 | Midnight",
+      category: "GOOD NIGHT 2026",
+      year: "2026",
+      featured: false,
+      cover: "assets/images/p52_1.webp",
+      hoverCover: "assets/images/p53_1.webp",
+      hoverVideo: "",
+      videoUrl: "",
+      summary:
+        "《雨夜安寝 GOOD NIGHT》系列机械装置作品。",
+      specs: {
+        Medium: "机械装置 / Kinetic Installation",
+        Materials: "不锈钢风琴罩、旧陶瓷摆件、工厂模型、机械装置",
+        Series: "《雨夜安寝 GOOD NIGHT》系列",
+        Year: "2026"
+      },
+      gallery: [
         { src: "assets/images/p52_1.webp", caption: "三更 Midnight · 机械装置正面", wide: false },
-        { src: "assets/images/p53_1.webp", caption: "三更 Midnight · 导轨与陶瓷摆件细节", wide: false },
+        { src: "assets/images/p53_1.webp", caption: "三更 Midnight · 导轨与陶瓷摆件细节", wide: false }
+      ]
+    },
+
+    {
+      id: "wireless-rain",
+      title: "无线雨 | Wireless Rain",
+      category: "GOOD NIGHT 2026",
+      year: "2026",
+      featured: false,
+      cover: "assets/images/p54_1.webp",
+      hoverCover: "",
+      hoverVideo: "",
+      videoUrl: "",
+      summary:
+        "《雨夜安寝 GOOD NIGHT》系列无线信号发射器装置：“本网络为天气网络，不提供稳定高速互联网服务”。",
+      specs: {
+        Medium: "信号装置 / Wireless Signal Installation",
+        Materials: "无线信号发射器",
+        Series: "《雨夜安寝 GOOD NIGHT》系列",
+        Year: "2026"
+      },
+      gallery: [
         { src: "assets/images/p54_1.webp", caption: "无线雨 Wireless Rain · 无线信号发射器", wide: true }
       ]
     },

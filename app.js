@@ -505,10 +505,6 @@
 
   mobileNav.querySelectorAll("a").forEach((a) => a.addEventListener("click", closeMobileNav));
 
-  document.getElementById("scrollCue").addEventListener("click", () => {
-    document.getElementById("featuredSection").scrollIntoView({ behavior: "smooth" });
-  });
-
   document.getElementById("backToTop").addEventListener("click", () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   });

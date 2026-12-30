@@ -10,7 +10,7 @@ window.PORTFOLIO_DATA = {
     brand: "YU HAO",
     title: "YU HAO 尉浩 — Intermedia Artist",
     heroTitle: "YU HAO 尉浩",
-    heroSubtitle: "Intermedia Artist · Virtual Image & Installation · Hangzhou",
+    heroSubtitle: "Intermedia Artist",
     heroVideo: "",
     heroPoster: "assets/images/p01_1.webp",
     email: "zunyuyu@gmail.com",

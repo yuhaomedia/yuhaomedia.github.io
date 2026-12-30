@@ -1,7 +1,7 @@
 /**
  * 尉浩 YU HAO — 个人作品集配置文件 (2026)
  * -----------------------------------------------------------
- * 数据提取自《尉浩YUH作品集-2026.pdf》，所有图片已转为轻量化 WebP 存放在 assets/images/。
+ * 数据提取自《尉浩YUH作品集-2026.pdf》，所有图片已转为轻量化 WebP，按作品分文件夹存放在 assets/images/<作品文件夹>/。
  * 以后新增作品只需在 projects 数组顶部复制一条修改即可。
  */
 
@@ -12,7 +12,7 @@ window.PORTFOLIO_DATA = {
     heroTitle: "YU HAO 尉浩",
     heroSubtitle: "Intermedia",
     heroVideo: "",
-    heroPoster: "assets/images/p01_1.webp",
+    heroPoster: "assets/images/site/hero.webp",
     email: "zunyuyu@gmail.com",
     copyright: "Copyright © 2021 - 2026 YU HAO 尉浩",
     socials: [
@@ -30,8 +30,8 @@ window.PORTFOLIO_DATA = {
       category: "INSTALLATION",
       year: "2026",
       featured: true,
-      cover: "assets/images/p03_1.webp",
-      hoverCover: "assets/images/p04_1.webp",
+      cover: "assets/images/架空层坐标-stilt-floor-coordinates/01-cover.webp",
+      hoverCover: "assets/images/架空层坐标-stilt-floor-coordinates/02-space.webp",
       hoverVideo: "",
       videoUrl: "",
       summary:
@@ -43,13 +43,13 @@ window.PORTFOLIO_DATA = {
         Year: "2025 – 2026"
       },
       gallery: [
-        { src: "assets/images/p03_1.webp", caption: "架空层坐标 — 装置正面视图", wide: true },
-        { src: "assets/images/p04_1.webp", caption: "架空层坐标 — 整体空间视图", wide: false },
-        { src: "assets/images/p34_1.webp", caption: "架空层坐标（2025 地面散落版本）", wide: false },
-        { src: "assets/images/p04_2.webp", caption: "影像片段 01", wide: true },
-        { src: "assets/images/p04_3.webp", caption: "影像片段 02", wide: true },
-        { src: "assets/images/p04_4.webp", caption: "影像片段 03", wide: true },
-        { src: "assets/images/p35_1.webp", caption: "信箱屏幕细节", wide: true }
+        { src: "assets/images/架空层坐标-stilt-floor-coordinates/01-cover.webp", caption: "架空层坐标 — 装置正面视图", wide: true },
+        { src: "assets/images/架空层坐标-stilt-floor-coordinates/02-space.webp", caption: "架空层坐标 — 整体空间视图", wide: false },
+        { src: "assets/images/架空层坐标-stilt-floor-coordinates/03-2025-version.webp", caption: "架空层坐标（2025 地面散落版本）", wide: false },
+        { src: "assets/images/架空层坐标-stilt-floor-coordinates/04-clip-01.webp", caption: "影像片段 01", wide: true },
+        { src: "assets/images/架空层坐标-stilt-floor-coordinates/05-clip-02.webp", caption: "影像片段 02", wide: true },
+        { src: "assets/images/架空层坐标-stilt-floor-coordinates/06-clip-03.webp", caption: "影像片段 03", wide: true },
+        { src: "assets/images/架空层坐标-stilt-floor-coordinates/07-screen-detail.webp", caption: "信箱屏幕细节", wide: true }
       ]
     },
 
@@ -59,8 +59,8 @@ window.PORTFOLIO_DATA = {
       category: "GOOD NIGHT 2026",
       year: "2026",
       featured: true,
-      cover: "assets/images/p48_1.webp",
-      hoverCover: "assets/images/p51_1.webp",
+      cover: "assets/images/安寝系列-good-night-series/02-housing-detail.webp",
+      hoverCover: "assets/images/安寝系列-good-night-series/06-dissolving-night.webp",
       hoverVideo: "",
       videoUrl: "",
       summary:
@@ -72,12 +72,12 @@ window.PORTFOLIO_DATA = {
         Year: "2026"
       },
       gallery: [
-        { src: "assets/images/p31_1.webp", caption: "《雨夜安寝 GOOD NIGHT》主视觉海报", wide: true },
-        { src: "assets/images/p48_1.webp", caption: "住宅 Housing — 细节放大", wide: true },
-        { src: "assets/images/p47_1.webp", caption: "住宅 Housing · 200 × 150 cm, 2026", wide: false },
-        { src: "assets/images/p49_1.webp", caption: "宾馆 Guesthouse · 200 × 150 cm, 2026", wide: false },
-        { src: "assets/images/p50_1.webp", caption: "板房 Cabin · 200 × 150 cm, 2026", wide: false },
-        { src: "assets/images/p51_1.webp", caption: "消融的夜晚 20221230 Dissolving Night · 15 min, 2026", wide: true }
+        { src: "assets/images/安寝系列-good-night-series/01-poster.webp", caption: "《雨夜安寝 GOOD NIGHT》主视觉海报", wide: true },
+        { src: "assets/images/安寝系列-good-night-series/02-housing-detail.webp", caption: "住宅 Housing — 细节放大", wide: true },
+        { src: "assets/images/安寝系列-good-night-series/03-housing.webp", caption: "住宅 Housing · 200 × 150 cm, 2026", wide: false },
+        { src: "assets/images/安寝系列-good-night-series/04-guesthouse.webp", caption: "宾馆 Guesthouse · 200 × 150 cm, 2026", wide: false },
+        { src: "assets/images/安寝系列-good-night-series/05-cabin.webp", caption: "板房 Cabin · 200 × 150 cm, 2026", wide: false },
+        { src: "assets/images/安寝系列-good-night-series/06-dissolving-night.webp", caption: "消融的夜晚 20221230 Dissolving Night · 15 min, 2026", wide: true }
       ]
     },
 
@@ -87,8 +87,8 @@ window.PORTFOLIO_DATA = {
       category: "INSTALLATION",
       year: "2025",
       featured: true,
-      cover: "assets/images/p05_1.webp",
-      hoverCover: "assets/images/p06_1.webp",
+      cover: "assets/images/架空层的两种等待-two-types-of-waiting/01-cover.webp",
+      hoverCover: "assets/images/架空层的两种等待-two-types-of-waiting/02-matrix.webp",
       hoverVideo: "",
       videoUrl: "",
       summary:
@@ -99,9 +99,9 @@ window.PORTFOLIO_DATA = {
         Year: "2025"
       },
       gallery: [
-        { src: "assets/images/p05_1.webp", caption: "装置整体视图", wide: true },
-        { src: "assets/images/p06_1.webp", caption: "信报箱缝隙与微型屏幕矩阵", wide: false },
-        { src: "assets/images/p06_2.webp", caption: "AI 生成“空椅子”屏幕局部细节", wide: false }
+        { src: "assets/images/架空层的两种等待-two-types-of-waiting/01-cover.webp", caption: "装置整体视图", wide: true },
+        { src: "assets/images/架空层的两种等待-two-types-of-waiting/02-matrix.webp", caption: "信报箱缝隙与微型屏幕矩阵", wide: false },
+        { src: "assets/images/架空层的两种等待-two-types-of-waiting/03-detail.webp", caption: "AI 生成“空椅子”屏幕局部细节", wide: false }
       ]
     },
 
@@ -111,8 +111,8 @@ window.PORTFOLIO_DATA = {
       category: "INSTALLATION",
       year: "2025",
       featured: true,
-      cover: "assets/images/p11_1.webp",
-      hoverCover: "assets/images/p12_3.webp",
+      cover: "assets/images/城市最高处-dream-in-the-cabin/01-cover.webp",
+      hoverCover: "assets/images/城市最高处-dream-in-the-cabin/04-vertical-screen.webp",
       hoverVideo: "",
       videoUrl: "",
       summary:
@@ -123,11 +123,11 @@ window.PORTFOLIO_DATA = {
         Year: "2025"
       },
       gallery: [
-        { src: "assets/images/p11_1.webp", caption: "展览现场全景", wide: true },
-        { src: "assets/images/p12_1.webp", caption: "空间结构与光影", wide: false },
-        { src: "assets/images/p12_2.webp", caption: "千层镜无限延伸视角", wide: false },
-        { src: "assets/images/p12_3.webp", caption: "垂直屏幕与塔吊内部结构", wide: false },
-        { src: "assets/images/p12_4.webp", caption: "横向屏幕与塔身反射细节", wide: false }
+        { src: "assets/images/城市最高处-dream-in-the-cabin/01-cover.webp", caption: "展览现场全景", wide: true },
+        { src: "assets/images/城市最高处-dream-in-the-cabin/02-structure.webp", caption: "空间结构与光影", wide: false },
+        { src: "assets/images/城市最高处-dream-in-the-cabin/03-infinity-mirror.webp", caption: "千层镜无限延伸视角", wide: false },
+        { src: "assets/images/城市最高处-dream-in-the-cabin/04-vertical-screen.webp", caption: "垂直屏幕与塔吊内部结构", wide: false },
+        { src: "assets/images/城市最高处-dream-in-the-cabin/05-horizontal-screen.webp", caption: "横向屏幕与塔身反射细节", wide: false }
       ]
     },
 
@@ -137,8 +137,8 @@ window.PORTFOLIO_DATA = {
       category: "NEW YOUR CITY",
       year: "2024",
       featured: true,
-      cover: "assets/images/p19_4.webp",
-      hoverCover: "assets/images/p19_3.webp",
+      cover: "assets/images/颅内花园-former-garden/02-cover-still-02.webp",
+      hoverCover: "assets/images/颅内花园-former-garden/01-still-01.webp",
       hoverVideo: "",
       videoUrl: "BV1UT421Q7SQ",
       summary:
@@ -150,11 +150,11 @@ window.PORTFOLIO_DATA = {
         Year: "2024"
       },
       gallery: [
-        { src: "assets/images/p19_3.webp", caption: "影像静帧 — like narrators traveling through time", wide: true },
-        { src: "assets/images/p19_4.webp", caption: "影像静帧 — I stand in front of that door leading to home", wide: false },
-        { src: "assets/images/p19_5.webp", caption: "影像静帧 — In the softest corner of our hearts", wide: false },
-        { src: "assets/images/p19_2.webp", caption: "影像静帧 — 记忆场景", wide: false },
-        { src: "assets/images/p18_1.webp", caption: "《颅内花园 Former Garden》官方海报", wide: false }
+        { src: "assets/images/颅内花园-former-garden/01-still-01.webp", caption: "影像静帧 — like narrators traveling through time", wide: true },
+        { src: "assets/images/颅内花园-former-garden/02-cover-still-02.webp", caption: "影像静帧 — I stand in front of that door leading to home", wide: false },
+        { src: "assets/images/颅内花园-former-garden/03-still-03.webp", caption: "影像静帧 — In the softest corner of our hearts", wide: false },
+        { src: "assets/images/颅内花园-former-garden/04-still-04.webp", caption: "影像静帧 — 记忆场景", wide: false },
+        { src: "assets/images/颅内花园-former-garden/05-poster.webp", caption: "《颅内花园 Former Garden》官方海报", wide: false }
       ]
     },
 
@@ -164,8 +164,8 @@ window.PORTFOLIO_DATA = {
       category: "INSTALLATION",
       year: "2023",
       featured: true,
-      cover: "assets/images/p07_1.webp",
-      hoverCover: "assets/images/p08_3.webp",
+      cover: "assets/images/远方邮件-email-from-afar/01-cover.webp",
+      hoverCover: "assets/images/远方邮件-email-from-afar/02-exhibition-view.webp",
       hoverVideo: "",
       videoUrl: "BV1bJ2YYwEU9",
       summary:
@@ -176,10 +176,10 @@ window.PORTFOLIO_DATA = {
         Year: "2023"
       },
       gallery: [
-        { src: "assets/images/p07_1.webp", caption: "影像画面主视觉", wide: true },
-        { src: "assets/images/p08_3.webp", caption: "展览空间全景", wide: true },
-        { src: "assets/images/p08_1.webp", caption: "实体信箱交互端", wide: false },
-        { src: "assets/images/p08_2.webp", caption: "LED 屏幕局部", wide: false }
+        { src: "assets/images/远方邮件-email-from-afar/01-cover.webp", caption: "影像画面主视觉", wide: true },
+        { src: "assets/images/远方邮件-email-from-afar/02-exhibition-view.webp", caption: "展览空间全景", wide: true },
+        { src: "assets/images/远方邮件-email-from-afar/03-mailbox.webp", caption: "实体信箱交互端", wide: false },
+        { src: "assets/images/远方邮件-email-from-afar/04-led-detail.webp", caption: "LED 屏幕局部", wide: false }
       ]
     },
 
@@ -189,8 +189,8 @@ window.PORTFOLIO_DATA = {
       category: "GOOD NIGHT 2026",
       year: "2026",
       featured: true,
-      cover: "assets/images/p43_1.webp",
-      hoverCover: "assets/images/p46_1.webp",
+      cover: "assets/images/心水与万箭穿心-ashtray-and-shots/01-cover-detail.webp",
+      hoverCover: "assets/images/心水与万箭穿心-ashtray-and-shots/06-shots-detail.webp",
       hoverVideo: "",
       videoUrl: "",
       summary:
@@ -202,12 +202,12 @@ window.PORTFOLIO_DATA = {
         Year: "2026"
       },
       gallery: [
-        { src: "assets/images/p43_1.webp", caption: "心水 — 玻璃折射光影局部", wide: true },
-        { src: "assets/images/p41_1.webp", caption: "心水#1 Ashtray#1 · 55 × 38 cm", wide: false },
-        { src: "assets/images/p42_1.webp", caption: "心水#2 Ashtray#2 · 55 × 38 cm", wide: false },
-        { src: "assets/images/p44_1.webp", caption: "心水#3 Ashtray#3 · 55 × 38 cm", wide: false },
-        { src: "assets/images/p45_1.webp", caption: "万箭穿心 Shots · 55 × 38 cm", wide: false },
-        { src: "assets/images/p46_1.webp", caption: "万箭穿心 Shots — 微距细节", wide: true }
+        { src: "assets/images/心水与万箭穿心-ashtray-and-shots/01-cover-detail.webp", caption: "心水 — 玻璃折射光影局部", wide: true },
+        { src: "assets/images/心水与万箭穿心-ashtray-and-shots/02-ashtray-01.webp", caption: "心水#1 Ashtray#1 · 55 × 38 cm", wide: false },
+        { src: "assets/images/心水与万箭穿心-ashtray-and-shots/03-ashtray-02.webp", caption: "心水#2 Ashtray#2 · 55 × 38 cm", wide: false },
+        { src: "assets/images/心水与万箭穿心-ashtray-and-shots/04-ashtray-03.webp", caption: "心水#3 Ashtray#3 · 55 × 38 cm", wide: false },
+        { src: "assets/images/心水与万箭穿心-ashtray-and-shots/05-shots.webp", caption: "万箭穿心 Shots · 55 × 38 cm", wide: false },
+        { src: "assets/images/心水与万箭穿心-ashtray-and-shots/06-shots-detail.webp", caption: "万箭穿心 Shots — 微距细节", wide: true }
       ]
     },
 
@@ -217,8 +217,8 @@ window.PORTFOLIO_DATA = {
       category: "GOOD NIGHT 2026",
       year: "2026",
       featured: false,
-      cover: "assets/images/p38_1.webp",
-      hoverCover: "assets/images/p39_1.webp",
+      cover: "assets/images/游离的文本-unanchored-text/02-cover-no3.webp",
+      hoverCover: "assets/images/游离的文本-unanchored-text/01-tubes-detail.webp",
       hoverVideo: "",
       videoUrl: "",
       summary:
@@ -230,11 +230,11 @@ window.PORTFOLIO_DATA = {
         Year: "2026"
       },
       gallery: [
-        { src: "assets/images/p39_1.webp", caption: "号码管文本微距细节", wide: true },
-        { src: "assets/images/p38_1.webp", caption: "游离的文本#3 · 100 × 100 cm", wide: false },
-        { src: "assets/images/p40_1.webp", caption: "游离的文本#4 · 120 × 100 cm", wide: false },
-        { src: "assets/images/p36_1.webp", caption: "游离的文本#1 & #2 · 80 × 50 cm", wide: false },
-        { src: "assets/images/p37_1.webp", caption: "金属网格与钢丝编织节点", wide: false }
+        { src: "assets/images/游离的文本-unanchored-text/01-tubes-detail.webp", caption: "号码管文本微距细节", wide: true },
+        { src: "assets/images/游离的文本-unanchored-text/02-cover-no3.webp", caption: "游离的文本#3 · 100 × 100 cm", wide: false },
+        { src: "assets/images/游离的文本-unanchored-text/03-no4.webp", caption: "游离的文本#4 · 120 × 100 cm", wide: false },
+        { src: "assets/images/游离的文本-unanchored-text/04-no1-no2.webp", caption: "游离的文本#1 & #2 · 80 × 50 cm", wide: false },
+        { src: "assets/images/游离的文本-unanchored-text/05-mesh-detail.webp", caption: "金属网格与钢丝编织节点", wide: false }
       ]
     },
 
@@ -244,7 +244,7 @@ window.PORTFOLIO_DATA = {
       category: "GOOD NIGHT 2026",
       year: "2026",
       featured: false,
-      cover: "assets/images/p32_1.webp",
+      cover: "assets/images/折叠-fold/01-cover.webp",
       hoverCover: "",
       hoverVideo: "",
       videoUrl: "",
@@ -258,7 +258,7 @@ window.PORTFOLIO_DATA = {
         Year: "2026"
       },
       gallery: [
-        { src: "assets/images/p32_1.webp", caption: "折叠 Fold · 不锈钢信报箱、显示屏 · 34 × 16 × 14 cm", wide: true }
+        { src: "assets/images/折叠-fold/01-cover.webp", caption: "折叠 Fold · 不锈钢信报箱、显示屏 · 34 × 16 × 14 cm", wide: true }
       ]
     },
 
@@ -268,7 +268,7 @@ window.PORTFOLIO_DATA = {
       category: "GOOD NIGHT 2026",
       year: "2026",
       featured: false,
-      cover: "assets/images/p33_1.webp",
+      cover: "assets/images/微风轻拂-wind/01-cover.webp",
       hoverCover: "",
       hoverVideo: "",
       videoUrl: "",
@@ -282,7 +282,7 @@ window.PORTFOLIO_DATA = {
         Year: "2026"
       },
       gallery: [
-        { src: "assets/images/p33_1.webp", caption: "微风轻拂 Wind · 不锈钢信报箱、风管机、塑料风车 · 36 × 16 × 14 cm", wide: true }
+        { src: "assets/images/微风轻拂-wind/01-cover.webp", caption: "微风轻拂 Wind · 不锈钢信报箱、风管机、塑料风车 · 36 × 16 × 14 cm", wide: true }
       ]
     },
 
@@ -292,8 +292,8 @@ window.PORTFOLIO_DATA = {
       category: "GOOD NIGHT 2026",
       year: "2026",
       featured: false,
-      cover: "assets/images/p52_1.webp",
-      hoverCover: "assets/images/p53_1.webp",
+      cover: "assets/images/三更-midnight/01-cover.webp",
+      hoverCover: "assets/images/三更-midnight/02-detail.webp",
       hoverVideo: "",
       videoUrl: "",
       summary:
@@ -305,8 +305,8 @@ window.PORTFOLIO_DATA = {
         Year: "2026"
       },
       gallery: [
-        { src: "assets/images/p52_1.webp", caption: "三更 Midnight · 机械装置正面", wide: false },
-        { src: "assets/images/p53_1.webp", caption: "三更 Midnight · 导轨与陶瓷摆件细节", wide: false }
+        { src: "assets/images/三更-midnight/01-cover.webp", caption: "三更 Midnight · 机械装置正面", wide: false },
+        { src: "assets/images/三更-midnight/02-detail.webp", caption: "三更 Midnight · 导轨与陶瓷摆件细节", wide: false }
       ]
     },
 
@@ -316,7 +316,7 @@ window.PORTFOLIO_DATA = {
       category: "GOOD NIGHT 2026",
       year: "2026",
       featured: false,
-      cover: "assets/images/p54_1.webp",
+      cover: "assets/images/无线雨-wireless-rain/01-cover.webp",
       hoverCover: "",
       hoverVideo: "",
       videoUrl: "",
@@ -329,7 +329,7 @@ window.PORTFOLIO_DATA = {
         Year: "2026"
       },
       gallery: [
-        { src: "assets/images/p54_1.webp", caption: "无线雨 Wireless Rain · 无线信号发射器", wide: true }
+        { src: "assets/images/无线雨-wireless-rain/01-cover.webp", caption: "无线雨 Wireless Rain · 无线信号发射器", wide: true }
       ]
     },
 
@@ -339,8 +339,8 @@ window.PORTFOLIO_DATA = {
       category: "NEW YOUR CITY",
       year: "2023",
       featured: false,
-      cover: "assets/images/p14_1.webp",
-      hoverCover: "assets/images/p15_3.webp",
+      cover: "assets/images/伊昔的房间-where-there-use-to-be/01-cover.webp",
+      hoverCover: "assets/images/伊昔的房间-where-there-use-to-be/02-exhibition-desk.webp",
       hoverVideo: "",
       videoUrl: "BV1YN411m74X",
       summary:
@@ -352,10 +352,10 @@ window.PORTFOLIO_DATA = {
         Year: "2023"
       },
       gallery: [
-        { src: "assets/images/p14_1.webp", caption: "点云房间主画面", wide: true },
-        { src: "assets/images/p15_3.webp", caption: "展览互动桌台现场", wide: false },
-        { src: "assets/images/p15_1.webp", caption: "画框空间静帧", wide: false },
-        { src: "assets/images/p15_2.webp", caption: "交互观看视图", wide: true }
+        { src: "assets/images/伊昔的房间-where-there-use-to-be/01-cover.webp", caption: "点云房间主画面", wide: true },
+        { src: "assets/images/伊昔的房间-where-there-use-to-be/02-exhibition-desk.webp", caption: "展览互动桌台现场", wide: false },
+        { src: "assets/images/伊昔的房间-where-there-use-to-be/03-frame-still.webp", caption: "画框空间静帧", wide: false },
+        { src: "assets/images/伊昔的房间-where-there-use-to-be/04-interactive-view.webp", caption: "交互观看视图", wide: true }
       ]
     },
 
@@ -365,8 +365,8 @@ window.PORTFOLIO_DATA = {
       category: "NEW YOUR CITY",
       year: "2023",
       featured: false,
-      cover: "assets/images/p16_1.webp",
-      hoverCover: "assets/images/p17_3.webp",
+      cover: "assets/images/翡翠楼冬天-jade-tower-winter/01-cover.webp",
+      hoverCover: "assets/images/翡翠楼冬天-jade-tower-winter/02-rotating-display.webp",
       hoverVideo: "",
       videoUrl: "BV12m4y1Y7Ht",
       summary:
@@ -378,10 +378,10 @@ window.PORTFOLIO_DATA = {
         Year: "2023"
       },
       gallery: [
-        { src: "assets/images/p16_1.webp", caption: "摄影测量点云楼道主画面", wide: true },
-        { src: "assets/images/p17_3.webp", caption: "自转显示器装置现场", wide: false },
-        { src: "assets/images/p17_1.webp", caption: "投影展示现场 01", wide: false },
-        { src: "assets/images/p17_2.webp", caption: "投影展示现场 02", wide: true }
+        { src: "assets/images/翡翠楼冬天-jade-tower-winter/01-cover.webp", caption: "摄影测量点云楼道主画面", wide: true },
+        { src: "assets/images/翡翠楼冬天-jade-tower-winter/02-rotating-display.webp", caption: "自转显示器装置现场", wide: false },
+        { src: "assets/images/翡翠楼冬天-jade-tower-winter/03-projection-01.webp", caption: "投影展示现场 01", wide: false },
+        { src: "assets/images/翡翠楼冬天-jade-tower-winter/04-projection-02.webp", caption: "投影展示现场 02", wide: true }
       ]
     },
 
@@ -391,8 +391,8 @@ window.PORTFOLIO_DATA = {
       category: "INSTALLATION",
       year: "2023",
       featured: false,
-      cover: "assets/images/p09_1.webp",
-      hoverCover: "assets/images/p10_1.webp",
+      cover: "assets/images/电话连接我们昨天与明天-telephone-connection/01-cover.webp",
+      hoverCover: "assets/images/电话连接我们昨天与明天-telephone-connection/02-exhibition-view.webp",
       hoverVideo: "",
       videoUrl: "",
       summary:
@@ -403,10 +403,10 @@ window.PORTFOLIO_DATA = {
         Year: "2023"
       },
       gallery: [
-        { src: "assets/images/p09_1.webp", caption: "展览现场视图 01", wide: false },
-        { src: "assets/images/p10_1.webp", caption: "展览现场视图 02", wide: false },
-        { src: "assets/images/p10_2.webp", caption: "定制主机细节", wide: false },
-        { src: "assets/images/p10_3.webp", caption: "不锈钢听筒支架细节", wide: false }
+        { src: "assets/images/电话连接我们昨天与明天-telephone-connection/01-cover.webp", caption: "展览现场视图 01", wide: false },
+        { src: "assets/images/电话连接我们昨天与明天-telephone-connection/02-exhibition-view.webp", caption: "展览现场视图 02", wide: false },
+        { src: "assets/images/电话连接我们昨天与明天-telephone-connection/03-custom-host.webp", caption: "定制主机细节", wide: false },
+        { src: "assets/images/电话连接我们昨天与明天-telephone-connection/04-handset-detail.webp", caption: "不锈钢听筒支架细节", wide: false }
       ]
     },
 
@@ -416,8 +416,8 @@ window.PORTFOLIO_DATA = {
       category: "NEW YOUR CITY",
       year: "2022",
       featured: true,
-      cover: "assets/images/p23_1.webp",
-      hoverCover: "assets/images/p23_3.webp",
+      cover: "assets/images/恩远的天桥-crane-crane/01-cover-above.webp",
+      hoverCover: "assets/images/恩远的天桥-crane-crane/03-window.webp",
       hoverVideo: "",
       videoUrls: ["BV1ZV411S7v8", "BV1K64y1A7HA"],
       summary:
@@ -429,10 +429,10 @@ window.PORTFOLIO_DATA = {
         Year: "2022"
       },
       gallery: [
-        { src: "assets/images/p23_1.webp", caption: "天桥上 — 静帧", wide: true },
-        { src: "assets/images/p23_2.webp", caption: "天桥下 — 静帧", wide: true },
-        { src: "assets/images/p23_3.webp", caption: "室内窗景 — 静帧", wide: true },
-        { src: "assets/images/p22_1.webp", caption: "《恩远的天桥》海报", wide: false }
+        { src: "assets/images/恩远的天桥-crane-crane/01-cover-above.webp", caption: "天桥上 — 静帧", wide: true },
+        { src: "assets/images/恩远的天桥-crane-crane/02-below.webp", caption: "天桥下 — 静帧", wide: true },
+        { src: "assets/images/恩远的天桥-crane-crane/03-window.webp", caption: "室内窗景 — 静帧", wide: true },
+        { src: "assets/images/恩远的天桥-crane-crane/04-poster.webp", caption: "《恩远的天桥》海报", wide: false }
       ]
     },
 
@@ -442,8 +442,8 @@ window.PORTFOLIO_DATA = {
       category: "NEW YOUR CITY",
       year: "2022",
       featured: false,
-      cover: "assets/images/p21_1.webp",
-      hoverCover: "assets/images/p21_2.webp",
+      cover: "assets/images/阈限时空-liminal-space/01-cover-still-01.webp",
+      hoverCover: "assets/images/阈限时空-liminal-space/02-still-02.webp",
       hoverVideo: "",
       videoUrl: "BV1CA41197fX",
       summary:
@@ -455,10 +455,10 @@ window.PORTFOLIO_DATA = {
         Year: "2022"
       },
       gallery: [
-        { src: "assets/images/p21_1.webp", caption: "点云通道静帧 01", wide: true },
-        { src: "assets/images/p21_2.webp", caption: "点云通道静帧 02", wide: false },
-        { src: "assets/images/p21_3.webp", caption: "展览双屏互动现场", wide: false },
-        { src: "assets/images/p20_1.webp", caption: "竖屏主视觉", wide: false }
+        { src: "assets/images/阈限时空-liminal-space/01-cover-still-01.webp", caption: "点云通道静帧 01", wide: true },
+        { src: "assets/images/阈限时空-liminal-space/02-still-02.webp", caption: "点云通道静帧 02", wide: false },
+        { src: "assets/images/阈限时空-liminal-space/03-exhibition.webp", caption: "展览双屏互动现场", wide: false },
+        { src: "assets/images/阈限时空-liminal-space/04-poster.webp", caption: "竖屏主视觉", wide: false }
       ]
     },
 
@@ -468,8 +468,8 @@ window.PORTFOLIO_DATA = {
       category: "NEW YOUR CITY",
       year: "2022",
       featured: false,
-      cover: "assets/images/p24_1.webp",
-      hoverCover: "assets/images/p25_4.webp",
+      cover: "assets/images/地衣-lichen/01-cover.webp",
+      hoverCover: "assets/images/地衣-lichen/05-slice-04.webp",
       hoverVideo: "",
       videoUrl: "BV1mM411U7cn",
       summary:
@@ -481,11 +481,11 @@ window.PORTFOLIO_DATA = {
         Year: "2022"
       },
       gallery: [
-        { src: "assets/images/p24_1.webp", caption: "地衣主画面", wide: true },
-        { src: "assets/images/p25_1.webp", caption: "生态切片 01", wide: false },
-        { src: "assets/images/p25_2.webp", caption: "生态切片 02", wide: false },
-        { src: "assets/images/p25_3.webp", caption: "生态切片 03", wide: false },
-        { src: "assets/images/p25_4.webp", caption: "生态切片 04", wide: false }
+        { src: "assets/images/地衣-lichen/01-cover.webp", caption: "地衣主画面", wide: true },
+        { src: "assets/images/地衣-lichen/02-slice-01.webp", caption: "生态切片 01", wide: false },
+        { src: "assets/images/地衣-lichen/03-slice-02.webp", caption: "生态切片 02", wide: false },
+        { src: "assets/images/地衣-lichen/04-slice-03.webp", caption: "生态切片 03", wide: false },
+        { src: "assets/images/地衣-lichen/05-slice-04.webp", caption: "生态切片 04", wide: false }
       ]
     },
 
@@ -495,8 +495,8 @@ window.PORTFOLIO_DATA = {
       category: "NEW YOUR CITY",
       year: "2022–2023",
       featured: false,
-      cover: "assets/images/p13_1.webp",
-      hoverCover: "assets/images/p27_1.webp",
+      cover: "assets/images/新建您的城市-new-your-city-prints/01-cover-key-visual.webp",
+      hoverCover: "assets/images/新建您的城市-new-your-city-prints/02-zhuangtang.webp",
       hoverVideo: "",
       videoUrl: "",
       summary:
@@ -507,10 +507,10 @@ window.PORTFOLIO_DATA = {
         Year: "2022 – 2023"
       },
       gallery: [
-        { src: "assets/images/p13_1.webp", caption: "《新建您的城市》系列主视觉", wide: true },
-        { src: "assets/images/p27_1.webp", caption: "杭州转塘 Zhuangtang · 摄影/数字版画, 2022–2023", wide: true },
-        { src: "assets/images/p26_1.webp", caption: "旺角女人街 Ladies market · 摄影/数字版画, 2022–2023", wide: false },
-        { src: "assets/images/p28_1.webp", caption: "五金一街 Wujin No.1 Street · 影像/数字雕塑, 2023", wide: false }
+        { src: "assets/images/新建您的城市-new-your-city-prints/01-cover-key-visual.webp", caption: "《新建您的城市》系列主视觉", wide: true },
+        { src: "assets/images/新建您的城市-new-your-city-prints/02-zhuangtang.webp", caption: "杭州转塘 Zhuangtang · 摄影/数字版画, 2022–2023", wide: true },
+        { src: "assets/images/新建您的城市-new-your-city-prints/03-ladies-market.webp", caption: "旺角女人街 Ladies market · 摄影/数字版画, 2022–2023", wide: false },
+        { src: "assets/images/新建您的城市-new-your-city-prints/04-wujin-no1-street.webp", caption: "五金一街 Wujin No.1 Street · 影像/数字雕塑, 2023", wide: false }
       ]
     },
 
@@ -520,8 +520,8 @@ window.PORTFOLIO_DATA = {
       category: "INSTALLATION",
       year: "2022",
       featured: true,
-      cover: "assets/images/p29_1.webp",
-      hoverCover: "assets/images/p30_3.webp",
+      cover: "assets/images/诗中山河-shanhe/01-cover.webp",
+      hoverCover: "assets/images/诗中山河-shanhe/02-exhibition-scale.webp",
       hoverVideo: "",
       videoUrl: "BV1T14y1U7FA",
       summary:
@@ -533,30 +533,30 @@ window.PORTFOLIO_DATA = {
         Year: "2022"
       },
       gallery: [
-        { src: "assets/images/p29_1.webp", caption: "装置整体空间视图", wide: true },
-        { src: "assets/images/p30_3.webp", caption: "展厅观看尺度", wide: true },
-        { src: "assets/images/p30_1.webp", caption: "书画表面粒子投影细节", wide: false },
-        { src: "assets/images/p30_2.webp", caption: "不锈钢云雾网光影局部", wide: false }
+        { src: "assets/images/诗中山河-shanhe/01-cover.webp", caption: "装置整体空间视图", wide: true },
+        { src: "assets/images/诗中山河-shanhe/02-exhibition-scale.webp", caption: "展厅观看尺度", wide: true },
+        { src: "assets/images/诗中山河-shanhe/03-projection-detail.webp", caption: "书画表面粒子投影细节", wide: false },
+        { src: "assets/images/诗中山河-shanhe/04-mesh-detail.webp", caption: "不锈钢云雾网光影局部", wide: false }
       ]
     }
   ],
 
   play: [
-    { title: "雨夜安寝 GOOD NIGHT 海报", year: "2026", src: "assets/images/p31_1.webp", video: "" },
-    { title: "住宅 Housing — 局部放大", year: "2026", src: "assets/images/p48_1.webp", video: "" },
-    { title: "心水 Ashtray — 光影微距", year: "2026", src: "assets/images/p43_1.webp", video: "" },
-    { title: "万箭穿心 Shots — 光学细节", year: "2026", src: "assets/images/p46_1.webp", video: "" },
-    { title: "游离的文本 — 号码管数据库", year: "2026", src: "assets/images/p39_1.webp", video: "" },
-    { title: "架空层坐标 — 信箱内部影像", year: "2025", src: "assets/images/p35_1.webp", video: "" },
-    { title: "三更 Midnight — 机械导轨", year: "2026", src: "assets/images/p53_1.webp", video: "" },
-    { title: "消融的夜晚 20221230", year: "2026", src: "assets/images/p51_1.webp", video: "" },
-    { title: "新建您的城市 — 摄影测量碎片", year: "2023", src: "assets/images/p13_1.webp", video: "" }
+    { title: "雨夜安寝 GOOD NIGHT 海报", year: "2026", src: "assets/images/安寝系列-good-night-series/01-poster.webp", video: "" },
+    { title: "住宅 Housing — 局部放大", year: "2026", src: "assets/images/安寝系列-good-night-series/02-housing-detail.webp", video: "" },
+    { title: "心水 Ashtray — 光影微距", year: "2026", src: "assets/images/心水与万箭穿心-ashtray-and-shots/01-cover-detail.webp", video: "" },
+    { title: "万箭穿心 Shots — 光学细节", year: "2026", src: "assets/images/心水与万箭穿心-ashtray-and-shots/06-shots-detail.webp", video: "" },
+    { title: "游离的文本 — 号码管数据库", year: "2026", src: "assets/images/游离的文本-unanchored-text/01-tubes-detail.webp", video: "" },
+    { title: "架空层坐标 — 信箱内部影像", year: "2025", src: "assets/images/架空层坐标-stilt-floor-coordinates/07-screen-detail.webp", video: "" },
+    { title: "三更 Midnight — 机械导轨", year: "2026", src: "assets/images/三更-midnight/02-detail.webp", video: "" },
+    { title: "消融的夜晚 20221230", year: "2026", src: "assets/images/安寝系列-good-night-series/06-dissolving-night.webp", video: "" },
+    { title: "新建您的城市 — 摄影测量碎片", year: "2023", src: "assets/images/新建您的城市-new-your-city-prints/01-cover-key-visual.webp", video: "" }
   ],
 
   about: {
     name: "YU HAO 尉浩",
     role: "中国美术学院跨媒体艺术学院硕士 · 现生活、工作于浙江杭州",
-    portrait: "assets/images/p02_1.webp",
+    portrait: "assets/images/site/portrait.webp",
     bio:
       "尉浩，以虚拟影像为主要创作媒介的千禧世代创作者，现生活、工作于浙江杭州。\n\n他的创作聚焦南方城市化进程的个人具身体验，以及其中加速发生的消逝与联结关系。其作品表达了艺术家自身经验遭遇普遍现状时产生的对抗性关系，包括时空间感知、个体与集体的差异，以及互联网语境下的叙事失调。",
     exhibitions: [

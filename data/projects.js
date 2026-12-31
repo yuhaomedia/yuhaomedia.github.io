@@ -8,7 +8,7 @@
 window.PORTFOLIO_DATA = {
   "site": {
     "brand": "YU HAO",
-    "title": "YU HAO 尉浩 — Intermedia Artist",
+    "title": "YU HAO 尉浩 — Intermedia",
     "heroTitle": "YU HAO 尉浩",
     "heroSubtitle": "Intermedia",
     "heroVideo": "",

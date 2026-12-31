@@ -36,6 +36,40 @@ window.PORTFOLIO_DATA = {
   },
   "projects": [
     {
+      "id": "cabinet-of-curiosities",
+      "title": "奇趣柜 | Cabinet of Curiosities",
+      "category": "NEW YOUR CITY",
+      "year": "2026",
+      "featured": false,
+      "cover": "assets/images/奇趣柜-cabinet-of-curiosities/微信图片_20261230152023_228_5.webp",
+      "hoverCover": "assets/images/奇趣柜-cabinet-of-curiosities/9.webp",
+      "hoverVideo": "",
+      "videoUrl": "",
+      "summary": "这件 Mapping 投影作品以 “未知的柜子” 作为视觉核心，糅合数字童趣，构建虚拟的数字储藏空间。柜子如同一个无序的数字容器，抽屉开合之间，乐高积木、小黄鸭、鼠标光标、定位符号等大量碎片化符号四散漂浮。\n作品将设计软件界面、日常趣味物件混杂交织，现实物件被拆解为数字碎片，在虚拟柜体内外流动、碰撞、飘散。柜子既是收纳容器，也是记忆与网络碎片的隐喻，承载童年童趣符号，也收纳数字时代的零散信息。\n虚拟柜体没有固定秩序，物件不断溢出、重组，模糊现实与虚拟的边界。作品借充满玩乐感的视觉语言，探讨数字记忆的储存与流失，把碎片化的日常体验，封存在这只不断吐纳万物的奇趣柜之中。\n\nProject details are currently being updated.",
+      "specs": {
+        "Medium": "影像 / 数字雕塑 / Video & Digital sculpture",
+        "Duration": "00:03:00 LOOP",
+        "Year": "2026"
+      },
+      "gallery": [
+        {
+          "src": "assets/images/奇趣柜-cabinet-of-curiosities/微信图片_20261230152023_227_5.webp",
+          "caption": "",
+          "wide": true
+        },
+        {
+          "src": "assets/images/奇趣柜-cabinet-of-curiosities/微信图片_20261230152023_228_5.webp",
+          "caption": "",
+          "wide": true
+        },
+        {
+          "src": "assets/images/奇趣柜-cabinet-of-curiosities/微信图片_20261230152023_229_5.webp",
+          "caption": "",
+          "wide": true
+        }
+      ]
+    },
+    {
       "id": "work-myb772qg",
       "title": "蜉蝣朝暮·脊骨亿年 | Mayfly, Dawn to Dusk; Spine, a Hundred Million Years",
       "category": "NEW YOUR CITY",

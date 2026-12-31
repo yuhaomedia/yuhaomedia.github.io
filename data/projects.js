@@ -317,51 +317,6 @@ window.PORTFOLIO_DATA = {
       "coverSource": "assets/images/架空层的两种等待-two-types-of-waiting/01-cover.webp"
     },
     {
-      "id": "dream-in-the-cabin",
-      "title": "城市最高处 | Dream in the Cabin",
-      "category": "INSTALLATION",
-      "year": "2025",
-      "featured": false,
-      "cover": "assets/images/城市最高处-dream-in-the-cabin/cover-crop-2f01fa.webp",
-      "hoverCover": "assets/images/城市最高处-dream-in-the-cabin/04-vertical-screen.webp",
-      "hoverVideo": "",
-      "videoUrl": "",
-      "summary": "一个人能到达的城市最高处在哪？塔吊似乎记录着城市的绝对高度，同时也是每一位塔吊驾驶员工作的特殊空间。作品以驾驶舱的视角为原点，借千层镜不断反射向三个方向延伸塔身与塔壁，结合采访将塔吊驾驶员的内心精神世界置于无限的物理尺度中：失重之梦，攀登之梦，大气之梦。城市最高处，从来不是一座建筑，也不是攀附于建筑上的塔吊，而是人心中广阔无垠的憧憬，与最有韧性的心灵深处。\n\nTaking the perspective of the tower crane cockpit as its starting point, the work extends infinitely in three directions through the continuous reflections of infinity mirrors, placing the inner spiritual world of crane operators within an infinite physical dimension: dreams of weightlessness, dreams of climbing, dreams of the atmosphere.",
-      "specs": {
-        "Medium": "影像装置 / Video installation",
-        "Materials": "木板、镀锌方管、定制显示器、单向玻璃",
-        "Year": "2025"
-      },
-      "gallery": [
-        {
-          "src": "assets/images/城市最高处-dream-in-the-cabin/01-cover.webp",
-          "caption": "展览现场全景",
-          "wide": true
-        },
-        {
-          "src": "assets/images/城市最高处-dream-in-the-cabin/02-structure.webp",
-          "caption": "空间结构与光影",
-          "wide": false
-        },
-        {
-          "src": "assets/images/城市最高处-dream-in-the-cabin/03-infinity-mirror.webp",
-          "caption": "千层镜无限延伸视角",
-          "wide": false
-        },
-        {
-          "src": "assets/images/城市最高处-dream-in-the-cabin/04-vertical-screen.webp",
-          "caption": "垂直屏幕与塔吊内部结构",
-          "wide": false
-        },
-        {
-          "src": "assets/images/城市最高处-dream-in-the-cabin/05-horizontal-screen.webp",
-          "caption": "横向屏幕与塔身反射细节",
-          "wide": false
-        }
-      ],
-      "coverSource": "assets/images/城市最高处-dream-in-the-cabin/01-cover.webp"
-    },
-    {
       "id": "former-garden",
       "title": "颅内花园 | Former Garden",
       "category": "NEW YOUR CITY",
@@ -595,35 +550,49 @@ window.PORTFOLIO_DATA = {
       "coverSource": "assets/images/微风轻拂-wind/01-cover.webp"
     },
     {
-      "id": "midnight",
-      "title": "三更 | Midnight",
-      "category": "GOOD NIGHT 2026",
-      "year": "2026",
+      "id": "dream-in-the-cabin",
+      "title": "城市最高处 | Dream in the Cabin",
+      "category": "INSTALLATION",
+      "year": "2025",
       "featured": false,
-      "cover": "assets/images/三更-midnight/cover-crop-b4162b.webp",
-      "hoverCover": "assets/images/三更-midnight/02-detail.webp",
+      "cover": "assets/images/城市最高处-dream-in-the-cabin/cover-crop-2f01fa.webp",
+      "hoverCover": "assets/images/城市最高处-dream-in-the-cabin/04-vertical-screen.webp",
       "hoverVideo": "",
       "videoUrl": "",
-      "summary": "《雨夜安寝 GOOD NIGHT》系列机械装置作品。\n\nProject details are currently being updated.",
+      "summary": "一个人能到达的城市最高处在哪？塔吊似乎记录着城市的绝对高度，同时也是每一位塔吊驾驶员工作的特殊空间。作品以驾驶舱的视角为原点，借千层镜不断反射向三个方向延伸塔身与塔壁，结合采访将塔吊驾驶员的内心精神世界置于无限的物理尺度中：失重之梦，攀登之梦，大气之梦。城市最高处，从来不是一座建筑，也不是攀附于建筑上的塔吊，而是人心中广阔无垠的憧憬，与最有韧性的心灵深处。\n\nTaking the perspective of the tower crane cockpit as its starting point, the work extends infinitely in three directions through the continuous reflections of infinity mirrors, placing the inner spiritual world of crane operators within an infinite physical dimension: dreams of weightlessness, dreams of climbing, dreams of the atmosphere.",
       "specs": {
-        "Medium": "机械装置 / Kinetic Installation",
-        "Materials": "不锈钢风琴罩、旧陶瓷摆件、工厂模型、机械装置",
-        "Series": "《雨夜安寝 GOOD NIGHT》系列",
-        "Year": "2026"
+        "Medium": "影像装置 / Video installation",
+        "Materials": "木板、镀锌方管、定制显示器、单向玻璃",
+        "Year": "2025"
       },
       "gallery": [
         {
-          "src": "assets/images/三更-midnight/01-cover.webp",
-          "caption": "三更 Midnight · 机械装置正面",
+          "src": "assets/images/城市最高处-dream-in-the-cabin/01-cover.webp",
+          "caption": "展览现场全景",
+          "wide": true
+        },
+        {
+          "src": "assets/images/城市最高处-dream-in-the-cabin/02-structure.webp",
+          "caption": "空间结构与光影",
           "wide": false
         },
         {
-          "src": "assets/images/三更-midnight/02-detail.webp",
-          "caption": "三更 Midnight · 导轨与陶瓷摆件细节",
+          "src": "assets/images/城市最高处-dream-in-the-cabin/03-infinity-mirror.webp",
+          "caption": "千层镜无限延伸视角",
+          "wide": false
+        },
+        {
+          "src": "assets/images/城市最高处-dream-in-the-cabin/04-vertical-screen.webp",
+          "caption": "垂直屏幕与塔吊内部结构",
+          "wide": false
+        },
+        {
+          "src": "assets/images/城市最高处-dream-in-the-cabin/05-horizontal-screen.webp",
+          "caption": "横向屏幕与塔身反射细节",
           "wide": false
         }
       ],
-      "coverSource": "assets/images/三更-midnight/01-cover.webp"
+      "coverSource": "assets/images/城市最高处-dream-in-the-cabin/01-cover.webp"
     },
     {
       "id": "wireless-rain",
@@ -940,6 +909,37 @@ window.PORTFOLIO_DATA = {
       ]
     },
     {
+      "id": "midnight",
+      "title": "三更 | Midnight",
+      "category": "GOOD NIGHT 2026",
+      "year": "2026",
+      "featured": false,
+      "cover": "assets/images/三更-midnight/cover-crop-b4162b.webp",
+      "hoverCover": "assets/images/三更-midnight/02-detail.webp",
+      "hoverVideo": "",
+      "videoUrl": "",
+      "summary": "《雨夜安寝 GOOD NIGHT》系列机械装置作品。\n\nProject details are currently being updated.",
+      "specs": {
+        "Medium": "机械装置 / Kinetic Installation",
+        "Materials": "不锈钢风琴罩、旧陶瓷摆件、工厂模型、机械装置",
+        "Series": "《雨夜安寝 GOOD NIGHT》系列",
+        "Year": "2026"
+      },
+      "gallery": [
+        {
+          "src": "assets/images/三更-midnight/01-cover.webp",
+          "caption": "三更 Midnight · 机械装置正面",
+          "wide": false
+        },
+        {
+          "src": "assets/images/三更-midnight/02-detail.webp",
+          "caption": "三更 Midnight · 导轨与陶瓷摆件细节",
+          "wide": false
+        }
+      ],
+      "coverSource": "assets/images/三更-midnight/01-cover.webp"
+    },
+    {
       "id": "shanhe",
       "title": "诗中山河 | Shanhe",
       "category": "INSTALLATION",
@@ -1032,7 +1032,7 @@ window.PORTFOLIO_DATA = {
   ],
   "about": {
     "name": "YU HAO 尉浩",
-    "role": "数字艺术家 · 现生活、工作于上海",
+    "role": "数字艺术家 · 现生活、工作于浙江杭州",
     "portrait": "assets/images/site/portrait-crop-fafa54.webp",
     "bio": "尉浩，以虚拟影像为主要创作媒介的千禧世代创作者，中国美术学院跨媒体艺术学院硕士。现生活、工作于浙江杭州。\n\n他的创作聚焦南方城市化进程的个人具身体验，以及其中加速发生的消逝与联结关系。其作品表达了艺术家自身经验遭遇普遍现状时产生的对抗性关系，包括时空间感知、个体与集体的差异，以及互联网语境下的叙事失调。",
     "exhibitions": [

@@ -38,7 +38,7 @@ window.PORTFOLIO_DATA = {
     {
       "id": "cabinet-of-curiosities",
       "title": "奇趣柜 | Cabinet of Curiosities",
-      "category": "NEW YOUR CITY",
+      "category": "STANDALONE",
       "year": "2026",
       "featured": false,
       "cover": "assets/images/奇趣柜-cabinet-of-curiosities/微信图片_20261230152023_228_5.webp",
@@ -72,7 +72,7 @@ window.PORTFOLIO_DATA = {
     {
       "id": "work-myb772qg",
       "title": "蜉蝣朝暮·脊骨亿年 | Mayfly, Dawn to Dusk; Spine, a Hundred Million Years",
-      "category": "NEW YOUR CITY",
+      "category": "STANDALONE",
       "year": "2026",
       "featured": false,
       "cover": "assets/images/蜉蝣朝暮脊骨亿年-work-myb772qg/蜉蝣朝暮脊骨亿年mp4_20261114_133814625.webp",
@@ -136,7 +136,7 @@ window.PORTFOLIO_DATA = {
     {
       "id": "work-mya94efe",
       "title": "生成枯山水 | Generating Karesansui",
-      "category": "NEW YOUR CITY",
+      "category": "STANDALONE",
       "year": "2026",
       "featured": false,
       "cover": "assets/images/生成枯山水-work-mya94efe/cover-crop-82d2e9.webp",
@@ -365,8 +365,8 @@ window.PORTFOLIO_DATA = {
       "category": "INSTALLATION",
       "year": "2023",
       "featured": true,
-      "cover": "assets/images/远方邮件-email-from-afar/01-cover.webp",
-      "hoverCover": "assets/images/远方邮件-email-from-afar/02-exhibition-view.webp",
+      "cover": "assets/images/远方邮件-email-from-afar/02-exhibition-view.webp",
+      "hoverCover": "assets/images/远方邮件-email-from-afar/01-cover.webp",
       "hoverVideo": "",
       "videoUrl": "BV1bJ2YYwEU9",
       "summary": "时间困境其一，使用互联网式即传即达即过去的信息处理方式传递一次实体邮件。借数字媒介信息即传即达的特点，向屏幕中传递一封实体邮件。在信息传递高速飞驰的时代，到达的彼端是否因此变得廉价且如石沉大海？\n\nTime dilemma No.1. By leveraging the feature of digital media information being transmitted immediately, a physical email can be transmitted to the screen. In the era of high-speed information transmission, has the destination become cheap and sunk like a stone in the sea?",
@@ -1166,6 +1166,7 @@ window.PORTFOLIO_DATA = {
   "categories": [
     "NEW YOUR CITY",
     "INSTALLATION",
-    "GOOD NIGHT 2026"
+    "GOOD NIGHT 2026",
+    "STANDALONE"
   ]
 };

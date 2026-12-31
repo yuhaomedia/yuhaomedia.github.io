@@ -1018,12 +1018,6 @@ window.PORTFOLIO_DATA = {
       "video": ""
     },
     {
-      "title": "三更 Midnight — 机械导轨",
-      "year": "2026",
-      "src": "assets/images/三更-midnight/02-detail.webp",
-      "video": ""
-    },
-    {
       "title": "消融的夜晚 20221230",
       "year": "2026",
       "src": "assets/images/安寝系列-good-night-series/06-dissolving-night.webp",

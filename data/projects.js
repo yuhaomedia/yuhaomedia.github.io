@@ -73,8 +73,7 @@ window.PORTFOLIO_DATA = {
           "wide": true
         }
       ],
-      "coverSource": "assets/images/生成枯山水-work-mya94efe/微信图片_20261230152023_224_5.webp",
-      "hoverCoverSource": "assets/images/生成枯山水-work-mya94efe/微信图片_20261230152023_232_5.webp"
+      "coverSource": "assets/images/生成枯山水-work-mya94efe/微信图片_20261230152023_224_5.webp"
     },
     {
       "id": "stilt-floor-coordinates",

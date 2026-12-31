@@ -351,12 +351,29 @@ button {
   group: true;
 }
 
+@keyframes mediaShimmer {
+  0% { background-position: 100% 0; }
+  100% { background-position: -100% 0; }
+}
+
 .card-media {
   position: relative;
   aspect-ratio: 16 / 10;
   overflow: hidden;
   background: var(--bg-elevated);
   border: 1px solid var(--border);
+}
+
+.card-media:not(.is-loaded),
+.play-media:not(.is-loaded) {
+  background: linear-gradient(
+    90deg,
+    #141416 25%,
+    #1e1e22 50%,
+    #141416 75%
+  );
+  background-size: 200% 100%;
+  animation: mediaShimmer 1.6s ease-in-out infinite;
 }
 
 .card-media img,
@@ -975,36 +992,101 @@ button {
 
 @media (max-width: 768px) {
   .filter-bar {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    gap: 18px;
-    padding-bottom: 12px;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-  }
-
-  .filter-bar::-webkit-scrollbar {
-    display: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    border-bottom: none;
+    padding-bottom: 0;
+    overflow-x: visible;
   }
 
   .filter-btn {
+    padding: 7px 14px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    line-height: 1.2;
+    background: rgba(255, 255, 255, 0.02);
     white-space: nowrap;
-    flex-shrink: 0;
-    padding: 6px 0;
+  }
+
+  .filter-btn.active {
+    background: var(--text);
+    color: var(--bg);
+    border-color: var(--text);
+    font-weight: 500;
   }
 
   .filter-btn.active::after {
-    bottom: -13px;
+    display: none;
   }
 }
 
 @media (max-width: 640px) {
+  :root {
+    --header-h: 56px;
+  }
+
+  .brand {
+    font-size: 13px;
+    letter-spacing: 0.18em;
+  }
+
   .main-nav {
     display: none;
   }
 
   .menu-toggle {
     display: flex;
+  }
+
+  .section-wrap {
+    padding-top: 44px;
+    padding-bottom: 52px;
+  }
+
+  .section-head {
+    margin-bottom: 20px;
+  }
+
+  .page-wrap {
+    padding-top: calc(var(--header-h) + 22px);
+    padding-bottom: 52px;
+  }
+
+  .page-header {
+    margin-bottom: 24px;
+  }
+
+  .page-title {
+    font-size: 24px;
+    margin-bottom: 14px;
+    letter-spacing: 0.14em;
+  }
+
+  .project-grid {
+    gap: 28px;
+  }
+
+  .card-meta {
+    padding-top: 10px;
+  }
+
+  .card-title {
+    font-size: 15px;
+    line-height: 1.35;
+  }
+
+  .card-sub {
+    font-size: 12px;
+  }
+
+  .card-badge {
+    top: 10px;
+    right: 10px;
+    font-size: 9px;
+    padding: 3px 7px;
   }
 
   .play-grid {
@@ -1022,6 +1104,16 @@ button {
 
   .pager-name {
     font-size: 14px;
+  }
+
+  .site-footer {
+    padding: 26px max(18px, env(safe-area-inset-right)) max(26px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left));
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
   }
 
   .lightbox {

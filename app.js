@@ -220,7 +220,25 @@
     `;
   }
 
+  function markLoadedMedia(container) {
+    if (!container) return;
+    container.querySelectorAll(".card-media img.media-primary, .play-media img").forEach((img) => {
+      const box = img.closest(".card-media, .play-media");
+      if (!box || box.classList.contains("is-loaded")) return;
+      if (img.complete && img.naturalWidth > 0) {
+        box.classList.add("is-loaded");
+        return;
+      }
+      if (img.dataset.loadBound === "1") return;
+      img.dataset.loadBound = "1";
+      const done = () => box.classList.add("is-loaded");
+      img.addEventListener("load", done, { once: true });
+      img.addEventListener("error", done, { once: true });
+    });
+  }
+
   function bindCardHoverMedia(container) {
+    markLoadedMedia(container);
     if (!canHover) return;
     container.querySelectorAll(".project-card").forEach((card) => {
       if (card.dataset.hoverBound === "1") return;
@@ -418,6 +436,7 @@
       .join("");
     grid.insertAdjacentHTML("beforeend", html);
     playShown += slice.length;
+    markLoadedMedia(grid);
     updatePlayLoadMoreUI();
 
     if (playShown >= playItemsCache.length && playObserver) {

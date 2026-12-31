@@ -36,6 +36,70 @@ window.PORTFOLIO_DATA = {
   },
   "projects": [
     {
+      "id": "work-myb772qg",
+      "title": "蜉蝣朝暮·脊骨亿年 | Mayfly, Dawn to Dusk; Spine, a Hundred Million Years",
+      "category": "NEW YOUR CITY",
+      "year": "2026",
+      "featured": false,
+      "cover": "assets/images/蜉蝣朝暮脊骨亿年-work-myb772qg/蜉蝣朝暮脊骨亿年mp4_20261114_133814625.webp",
+      "hoverCover": "assets/images/蜉蝣朝暮脊骨亿年-work-myb772qg/f4890.webp",
+      "hoverVideo": "",
+      "videoUrl": "https://app.tapnow.ai/home/taptv/67/8fc6f406-b9cb-414d-ba99-d72ae4bac6f6",
+      "summary": "《蜉蝣朝暮·脊骨亿年》是关于时间刻度的虚构档案三屏影像。它来自一次不存在的科考：某年某月，无名者在未标定海域记录下一种海洋生物：白昼出生，黄昏即死；而在同一份档案里，它的身体结构却被标注为“延续亿年”。\n三屏影像是观测站留下的三路信号。左屏是“亿年”：二十个虚构物种在同一根发育轴上实时生成、杂交、游移，参数空间如星图铺开，是它从未走完的演化。中屏是“朝暮”八十八万个点自螺层溢出，数十秒内塌缩成辐射构型，再散作尘埃。一个白昼里，它演完了整条谱系。右屏是值守者的档案：每一帧被重新测量、判型、编号，通不过的永远停在“未定”，红色对角线是它最后的签名。三屏是同一生命节律的三种写法。\n视觉取点云、X 光与仪器面板；黑场、单色线、编号与时间码。把自然史博物馆的三件装置：培养皿、活体缸、标本柜并置成一屏。\n整部影像由Code2Video编译而成，当生成、测量与命名都由机器完成，我们如何相信一个生命曾经存在：壳是“向外建造”的容器，脊是“向内重构”的星芒，档案是人类与 AI 赋予意义的冲动。虚构的物种，真实的方法。这是对未来生命、身体与知识生产的一次排练。\n\nProject details are currently being updated.",
+      "specs": {
+        "Medium": "影像 / 数字雕塑 / Video & Digital sculpture",
+        "Duration": "00:05:00 LOOP",
+        "Year": "2026"
+      },
+      "gallery": [
+        {
+          "src": "assets/images/蜉蝣朝暮脊骨亿年-work-myb772qg/f0205.webp",
+          "caption": "",
+          "wide": false
+        },
+        {
+          "src": "assets/images/蜉蝣朝暮脊骨亿年-work-myb772qg/f1580.webp",
+          "caption": "",
+          "wide": false
+        },
+        {
+          "src": "assets/images/蜉蝣朝暮脊骨亿年-work-myb772qg/f2035.webp",
+          "caption": "",
+          "wide": false
+        },
+        {
+          "src": "assets/images/蜉蝣朝暮脊骨亿年-work-myb772qg/f4460.webp",
+          "caption": "",
+          "wide": false
+        },
+        {
+          "src": "assets/images/蜉蝣朝暮脊骨亿年-work-myb772qg/f0000.webp",
+          "caption": "",
+          "wide": false
+        },
+        {
+          "src": "assets/images/蜉蝣朝暮脊骨亿年-work-myb772qg/f4890.webp",
+          "caption": "",
+          "wide": false
+        },
+        {
+          "src": "assets/images/蜉蝣朝暮脊骨亿年-work-myb772qg/f7470.webp",
+          "caption": "",
+          "wide": false
+        },
+        {
+          "src": "assets/images/蜉蝣朝暮脊骨亿年-work-myb772qg/f7880.webp",
+          "caption": "",
+          "wide": false
+        },
+        {
+          "src": "assets/images/蜉蝣朝暮脊骨亿年-work-myb772qg/f8110.webp",
+          "caption": "",
+          "wide": false
+        }
+      ]
+    },
+    {
       "id": "work-mya94efe",
       "title": "生成枯山水 | Generating Karesansui",
       "category": "NEW YOUR CITY",

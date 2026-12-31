@@ -16,10 +16,23 @@
   const PLACEHOLDER_TITLE = "更新中 | Updating";
   const PLACEHOLDER_INLINE = "更新中 / Updating";
   const PLACEHOLDER_SUMMARY = "作品资料更新中，敬请期待。\n\nProject details are currently being updated.";
+  const ARTWORKS_BATCH_SIZE = 6;
+  const PLAY_BATCH_SIZE = 9;
+
+  const canHover = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const renderedViews = { home: false, artworks: false, play: false, about: false };
 
   let activeFilter = "ALL";
+  let artworksFiltered = [];
+  let artworksShown = 0;
+  let artworksObserver = null;
+  let playItemsCache = [];
+  let playShown = 0;
+  let playObserver = null;
   let lightboxItems = [];
   let lightboxIndex = 0;
+  let touchStartX = null;
+  let touchStartY = null;
 
   // ------------------------------------------------------------------------
   // Built-in artistic SVG placeholder generator (zero broken images offline)
@@ -148,7 +161,7 @@
     if (s.heroVideo) {
       heroMedia.innerHTML = `<video autoplay muted loop playsinline poster="${escapeHtml(resolveMedia(s.heroPoster))}"><source src="${escapeHtml(s.heroVideo)}" type="video/mp4" /></video>`;
     } else if (s.heroPoster) {
-      heroMedia.innerHTML = `<img src="${escapeHtml(resolveMedia(s.heroPoster))}" alt="${escapeHtml(s.brand)}" />`;
+      heroMedia.innerHTML = `<img src="${escapeHtml(resolveMedia(s.heroPoster))}" alt="${escapeHtml(s.brand)}" fetchpriority="high" decoding="async" />`;
     } else {
       heroMedia.innerHTML = `<div class="hero-ambient"></div>`;
     }
@@ -166,9 +179,9 @@
   }
 
   // ------------------------------------------------------------------------
-  // Project Card Rendering (with Dual-Image / Hover-Video Swap)
+  // Project Card Rendering (with Deferred Hover Media for Faster Loads)
   // ------------------------------------------------------------------------
-  function createProjectCard(p) {
+  function createProjectCard(p, index = 0, eagerCount = 0) {
     const displayTitle = (p.title || "").trim() || PLACEHOLDER_TITLE;
     const displayCat = (p.category || "").trim() || PLACEHOLDER_INLINE;
     const displayYear = (p.year || "").trim() || PLACEHOLDER_INLINE;
@@ -179,19 +192,23 @@
     const hasHoverImg = Boolean(p.hoverCover);
 
     let hoverEl = "";
-    if (hasHoverVideo) {
-      hoverEl = `<video class="media-hover" muted loop playsinline preload="none"><source src="${escapeHtml(p.hoverVideo)}" type="video/mp4" /></video>`;
-    } else if (hasHoverImg) {
-      hoverEl = `<img class="media-hover" src="${escapeHtml(resolveMedia(p.hoverCover, displayCat))}" alt="${escapeHtml(displayTitle)}" loading="lazy" />`;
+    if (canHover) {
+      if (hasHoverVideo) {
+        hoverEl = `<video class="media-hover" muted loop playsinline preload="none"><source src="${escapeHtml(p.hoverVideo)}" type="video/mp4" /></video>`;
+      } else if (hasHoverImg) {
+        const hoverSrc = resolveMedia(p.hoverCover, displayCat);
+        hoverEl = `<img class="media-hover" data-hover-src="${escapeHtml(hoverSrc)}" alt="${escapeHtml(displayTitle)}" decoding="async" />`;
+      }
     }
 
     const hasVideo = Boolean(p.videoUrl || p.hoverVideo || (Array.isArray(p.videoUrls) && p.videoUrls.length));
     const badge = hasVideo ? `<span class="card-badge">VIDEO</span>` : "";
+    const loadingAttr = index < eagerCount ? `fetchpriority="high"` : `loading="lazy"`;
 
     return `
       <a class="project-card" href="#project/${encodeURIComponent(p.id)}" data-project-id="${escapeHtml(p.id)}">
         <div class="card-media">
-          <img class="media-primary" src="${escapeHtml(primarySrc)}" alt="${escapeHtml(displayTitle)}" loading="lazy" />
+          <img class="media-primary" src="${escapeHtml(primarySrc)}" alt="${escapeHtml(displayTitle)}" ${loadingAttr} decoding="async" />
           ${hoverEl}
           ${badge}
         </div>
@@ -203,27 +220,120 @@
     `;
   }
 
-  function bindHoverVideos(container) {
+  function bindCardHoverMedia(container) {
+    if (!canHover) return;
     container.querySelectorAll(".project-card").forEach((card) => {
+      if (card.dataset.hoverBound === "1") return;
+      card.dataset.hoverBound = "1";
       const vid = card.querySelector("video.media-hover");
-      if (!vid) return;
-      card.addEventListener("mouseenter", () => vid.play().catch(() => {}));
-      card.addEventListener("mouseleave", () => {
-        vid.pause();
-        vid.currentTime = 0;
-      });
+      const hoverImg = card.querySelector("img.media-hover");
+      if (!vid && !hoverImg) return;
+
+      const activate = () => {
+        if (hoverImg && hoverImg.dataset.hoverSrc && !hoverImg.getAttribute("src")) {
+          hoverImg.src = hoverImg.dataset.hoverSrc;
+          hoverImg.removeAttribute("data-hover-src");
+        }
+        if (vid) vid.play().catch(() => {});
+      };
+      const deactivate = () => {
+        if (vid) {
+          vid.pause();
+          vid.currentTime = 0;
+        }
+      };
+
+      card.addEventListener("mouseenter", activate);
+      card.addEventListener("focusin", activate);
+      card.addEventListener("mouseleave", deactivate);
+      card.addEventListener("focusout", deactivate);
     });
   }
 
   function renderHome() {
     const featured = data.projects.filter((p) => p.featured);
     const grid = document.getElementById("featuredGrid");
-    grid.innerHTML = featured.map(createProjectCard).join("");
-    bindHoverVideos(grid);
+    grid.innerHTML = featured.map((p, i) => createProjectCard(p, i, 2)).join("");
+    bindCardHoverMedia(grid);
+    renderedViews.home = true;
+  }
+
+  function updateArtworksLoadMoreUI() {
+    const wrap = document.getElementById("artworksLoadMore");
+    const btn = document.getElementById("artworksLoadMoreBtn");
+    const status = document.getElementById("artworksLoadMoreStatus");
+    const total = artworksFiltered.length;
+
+    if (total === 0) {
+      wrap.hidden = true;
+      return;
+    }
+
+    wrap.hidden = false;
+    const remaining = total - artworksShown;
+    if (remaining > 0) {
+      btn.hidden = false;
+      btn.textContent = `加载更多作品 (已显示 ${artworksShown} / ${total})`;
+      status.textContent = "向下滑动自动加载";
+    } else {
+      btn.hidden = true;
+      status.textContent = total > ARTWORKS_BATCH_SIZE ? `已显示全部 ${total} 件作品` : "";
+      if (!status.textContent) wrap.hidden = true;
+    }
+  }
+
+  function appendArtworksBatch() {
+    const grid = document.getElementById("artworksGrid");
+    if (artworksShown >= artworksFiltered.length) {
+      if (artworksObserver) {
+        artworksObserver.disconnect();
+        artworksObserver = null;
+      }
+      updateArtworksLoadMoreUI();
+      return;
+    }
+
+    const start = artworksShown;
+    const slice = artworksFiltered.slice(start, start + ARTWORKS_BATCH_SIZE);
+    const html = slice.map((p, idx) => createProjectCard(p, start + idx, 2)).join("");
+    grid.insertAdjacentHTML("beforeend", html);
+    artworksShown += slice.length;
+    bindCardHoverMedia(grid);
+    updateArtworksLoadMoreUI();
+
+    if (artworksShown >= artworksFiltered.length && artworksObserver) {
+      artworksObserver.disconnect();
+      artworksObserver = null;
+    }
+  }
+
+  function setupArtworksObserver() {
+    if (artworksObserver) {
+      artworksObserver.disconnect();
+      artworksObserver = null;
+    }
+    if (artworksShown >= artworksFiltered.length) return;
+    const sentinel = document.getElementById("artworksSentinel");
+    if (!sentinel || !("IntersectionObserver" in window)) return;
+
+    artworksObserver = new IntersectionObserver(
+      (entries) => {
+        if (views.artworks.hidden) return;
+        if (entries.some((entry) => entry.isIntersecting)) {
+          appendArtworksBatch();
+        }
+      },
+      { rootMargin: "260px 0px" }
+    );
+    artworksObserver.observe(sentinel);
   }
 
   function renderArtworks() {
-    const categories = ["ALL", ...new Set(data.projects.map((p) => p.category))];
+    const projCats = data.projects.map((p) => p.category).filter(Boolean);
+    const baseCats = Array.isArray(data.categories) ? data.categories.filter(Boolean) : [];
+    const categories = ["ALL", ...new Set([...baseCats.filter((c) => projCats.includes(c)), ...projCats])];
+    if (!categories.includes(activeFilter)) activeFilter = "ALL";
+
     const filterBar = document.getElementById("artworkFilters");
     filterBar.innerHTML = categories
       .map(
@@ -239,23 +349,62 @@
       });
     });
 
-    const filtered =
+    artworksFiltered =
       activeFilter === "ALL"
         ? data.projects
         : data.projects.filter((p) => p.category === activeFilter);
+    artworksShown = 0;
+
     const grid = document.getElementById("artworksGrid");
-    grid.innerHTML = filtered.map(createProjectCard).join("");
-    bindHoverVideos(grid);
+    grid.innerHTML = "";
+    appendArtworksBatch();
+    setupArtworksObserver();
+    renderedViews.artworks = true;
   }
 
-  function renderPlay() {
+  function updatePlayLoadMoreUI() {
+    const wrap = document.getElementById("playLoadMore");
+    const btn = document.getElementById("playLoadMoreBtn");
+    const status = document.getElementById("playLoadMoreStatus");
+    const total = playItemsCache.length;
+
+    if (total === 0) {
+      wrap.hidden = true;
+      return;
+    }
+
+    wrap.hidden = false;
+    const remaining = total - playShown;
+    if (remaining > 0) {
+      btn.hidden = false;
+      btn.textContent = `加载更多 (已显示 ${playShown} / ${total})`;
+      status.textContent = "向下滑动自动加载";
+    } else {
+      btn.hidden = true;
+      status.textContent = total > PLAY_BATCH_SIZE ? `已显示全部 ${total} 项内容` : "";
+      if (!status.textContent) wrap.hidden = true;
+    }
+  }
+
+  function appendPlayBatch() {
     const grid = document.getElementById("playGrid");
-    const items = data.play || [];
-    grid.innerHTML = items
-      .map((item, idx) => {
+    if (playShown >= playItemsCache.length) {
+      if (playObserver) {
+        playObserver.disconnect();
+        playObserver = null;
+      }
+      updatePlayLoadMoreUI();
+      return;
+    }
+
+    const start = playShown;
+    const slice = playItemsCache.slice(start, start + PLAY_BATCH_SIZE);
+    const html = slice
+      .map((item, offset) => {
+        const idx = start + offset;
         const media = item.video
-          ? `<video autoplay muted loop playsinline><source src="${escapeHtml(item.video)}" type="video/mp4" /></video>`
-          : `<img src="${escapeHtml(resolveMedia(item.src, item.title))}" alt="${escapeHtml(item.title)}" loading="lazy" />`;
+          ? `<video autoplay muted loop playsinline preload="metadata"><source src="${escapeHtml(item.video)}" type="video/mp4" /></video>`
+          : `<img src="${escapeHtml(resolveMedia(item.src, item.title))}" alt="${escapeHtml(item.title)}" loading="lazy" decoding="async" />`;
         return `
           <article class="play-item" data-play-index="${idx}">
             <div class="play-media">${media}</div>
@@ -267,20 +416,63 @@
         `;
       })
       .join("");
+    grid.insertAdjacentHTML("beforeend", html);
+    playShown += slice.length;
+    updatePlayLoadMoreUI();
 
-    grid.querySelectorAll(".play-item").forEach((el) => {
-      el.addEventListener("click", () => {
+    if (playShown >= playItemsCache.length && playObserver) {
+      playObserver.disconnect();
+      playObserver = null;
+    }
+  }
+
+  function setupPlayObserver() {
+    if (playObserver) {
+      playObserver.disconnect();
+      playObserver = null;
+    }
+    if (playShown >= playItemsCache.length) return;
+    const sentinel = document.getElementById("playSentinel");
+    if (!sentinel || !("IntersectionObserver" in window)) return;
+
+    playObserver = new IntersectionObserver(
+      (entries) => {
+        if (views.play.hidden) return;
+        if (entries.some((entry) => entry.isIntersecting)) {
+          appendPlayBatch();
+        }
+      },
+      { rootMargin: "260px 0px" }
+    );
+    playObserver.observe(sentinel);
+  }
+
+  function renderPlay() {
+    const grid = document.getElementById("playGrid");
+    playItemsCache = data.play || [];
+    playShown = 0;
+    grid.innerHTML = "";
+
+    if (!grid.dataset.boundClick) {
+      grid.dataset.boundClick = "1";
+      grid.addEventListener("click", (e) => {
+        const el = e.target.closest(".play-item");
+        if (!el) return;
         const idx = Number(el.dataset.playIndex);
-        const imageItems = items
+        const clicked = playItemsCache[idx];
+        if (!clicked || clicked.video) return;
+        const imageItems = playItemsCache
           .filter((i) => !i.video)
           .map((i) => ({ src: resolveMedia(i.src, i.title), caption: `${i.title} (${i.year})` }));
-        const clicked = items[idx];
-        if (!clicked || clicked.video) return;
         const targetSrc = resolveMedia(clicked.src, clicked.title);
         const lbIdx = imageItems.findIndex((i) => i.src === targetSrc);
         openLightbox(imageItems, Math.max(0, lbIdx));
       });
-    });
+    }
+
+    appendPlayBatch();
+    setupPlayObserver();
+    renderedViews.play = true;
   }
 
   function renderAbout() {
@@ -288,7 +480,7 @@
     const s = data.site;
     const el = document.getElementById("aboutContent");
     const portraitHtml = a.portrait
-      ? `<div class="about-portrait"><img src="${escapeHtml(resolveMedia(a.portrait))}" alt="${escapeHtml(a.name)}" /></div>`
+      ? `<div class="about-portrait"><img src="${escapeHtml(resolveMedia(a.portrait))}" alt="${escapeHtml(a.name)}" decoding="async" /></div>`
       : "";
     el.innerHTML = `
       <div class="page-header">
@@ -328,6 +520,7 @@
         </div>
       </div>
     `;
+    renderedViews.about = true;
   }
 
   function renderProjectDetail(id) {
@@ -368,7 +561,7 @@
       .map(
         (img, i) => `
         <figure class="gallery-item ${img.wide ? "wide" : ""}" data-gal-idx="${i}" data-wide="${img.wide ? "true" : "false"}">
-          <img src="${escapeHtml(resolveMedia(img.src, img.caption || displayTitle))}" alt="${escapeHtml(img.caption || displayTitle)}" />
+          <img src="${escapeHtml(resolveMedia(img.src, img.caption || displayTitle))}" alt="${escapeHtml(img.caption || displayTitle)}" ${i === 0 ? "" : 'loading="lazy"'} decoding="async" />
           ${img.caption ? `<figcaption>${escapeHtml(img.caption)}</figcaption>` : ""}
         </figure>
       `
@@ -539,6 +732,8 @@
   const lightbox = document.getElementById("lightbox");
   const lightboxImg = document.getElementById("lightboxImg");
   const lightboxCaption = document.getElementById("lightboxCaption");
+  const lightboxPrev = document.getElementById("lightboxPrev");
+  const lightboxNext = document.getElementById("lightboxNext");
 
   function openLightbox(items, index) {
     if (!items.length) return;
@@ -553,7 +748,15 @@
   function closeLightbox() {
     lightbox.classList.remove("open");
     lightbox.setAttribute("aria-hidden", "true");
-    document.body.style.overflow = "";
+    if (!mobileNav.classList.contains("open")) {
+      document.body.style.overflow = "";
+    }
+  }
+
+  function stepLightbox(delta) {
+    if (lightboxItems.length <= 1) return;
+    lightboxIndex = (lightboxIndex + delta + lightboxItems.length) % lightboxItems.length;
+    updateLightbox();
   }
 
   function updateLightbox() {
@@ -562,35 +765,49 @@
     lightboxImg.src = cur.src;
     lightboxImg.alt = cur.caption || "";
     lightboxCaption.textContent = cur.caption || "";
+    const showNav = lightboxItems.length > 1;
+    lightboxPrev.hidden = !showNav;
+    lightboxNext.hidden = !showNav;
   }
 
   document.getElementById("lightboxClose").addEventListener("click", closeLightbox);
-  document.getElementById("lightboxPrev").addEventListener("click", () => {
-    lightboxIndex = (lightboxIndex - 1 + lightboxItems.length) % lightboxItems.length;
-    updateLightbox();
-  });
-  document.getElementById("lightboxNext").addEventListener("click", () => {
-    lightboxIndex = (lightboxIndex + 1) % lightboxItems.length;
-    updateLightbox();
-  });
+  lightboxPrev.addEventListener("click", () => stepLightbox(-1));
+  lightboxNext.addEventListener("click", () => stepLightbox(1));
   lightbox.addEventListener("click", (e) => {
     if (e.target === lightbox) closeLightbox();
   });
+  lightbox.addEventListener(
+    "touchstart",
+    (e) => {
+      if (e.touches.length !== 1) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    },
+    { passive: true }
+  );
+  lightbox.addEventListener(
+    "touchend",
+    (e) => {
+      if (touchStartX === null || touchStartY === null || e.changedTouches.length !== 1) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      touchStartX = null;
+      touchStartY = null;
+      if (Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy)) {
+        stepLightbox(dx < 0 ? 1 : -1);
+      }
+    },
+    { passive: true }
+  );
   document.addEventListener("keydown", (e) => {
     if (!lightbox.classList.contains("open")) return;
     if (e.key === "Escape") closeLightbox();
-    if (e.key === "ArrowLeft") {
-      lightboxIndex = (lightboxIndex - 1 + lightboxItems.length) % lightboxItems.length;
-      updateLightbox();
-    }
-    if (e.key === "ArrowRight") {
-      lightboxIndex = (lightboxIndex + 1) % lightboxItems.length;
-      updateLightbox();
-    }
+    if (e.key === "ArrowLeft") stepLightbox(-1);
+    if (e.key === "ArrowRight") stepLightbox(1);
   });
 
   // ------------------------------------------------------------------------
-  // Hash Router
+  // Hash Router (with Lazy View Mounting)
   // ------------------------------------------------------------------------
   function handleRoute() {
     const raw = (location.hash || "#home").replace(/^#/, "");
@@ -615,6 +832,22 @@
 
     header.classList.toggle("solid", route !== "home");
 
+    if (route === "home" && !renderedViews.home) renderHome();
+    if (route === "artworks") {
+      if (!renderedViews.artworks) renderArtworks();
+      else setupArtworksObserver();
+    } else if (artworksObserver) {
+      artworksObserver.disconnect();
+      artworksObserver = null;
+    }
+    if (route === "play") {
+      if (!renderedViews.play) renderPlay();
+      else setupPlayObserver();
+    } else if (playObserver) {
+      playObserver.disconnect();
+      playObserver = null;
+    }
+    if (route === "about" && !renderedViews.about) renderAbout();
     if (route === "project" && param) {
       renderProjectDetail(param);
     }
@@ -623,12 +856,15 @@
     window.scrollTo({ top: 0, behavior: "instant" });
   }
 
-  // Mobile Menu & Scroll Events
+  // Mobile Menu, Rotation & Scroll Events
   function closeMobileNav() {
     menuToggle.classList.remove("open");
     menuToggle.setAttribute("aria-expanded", "false");
     mobileNav.classList.remove("open");
     mobileNav.setAttribute("aria-hidden", "true");
+    if (!lightbox.classList.contains("open")) {
+      document.body.style.overflow = "";
+    }
   }
 
   menuToggle.addEventListener("click", () => {
@@ -636,9 +872,28 @@
     menuToggle.classList.toggle("open", isOpen);
     menuToggle.setAttribute("aria-expanded", String(isOpen));
     mobileNav.setAttribute("aria-hidden", String(!isOpen));
+    if (isOpen) {
+      document.body.style.overflow = "hidden";
+    } else if (!lightbox.classList.contains("open")) {
+      document.body.style.overflow = "";
+    }
   });
 
+  function syncNavOnResize() {
+    if (!mobileNav.classList.contains("open")) return;
+    const isShortLandscape = window.innerHeight <= 520 && window.innerWidth > window.innerHeight;
+    if (window.innerWidth > 640 && !isShortLandscape) {
+      closeMobileNav();
+    }
+  }
+
+  window.addEventListener("orientationchange", () => setTimeout(syncNavOnResize, 120));
+  window.addEventListener("resize", syncNavOnResize);
+
   mobileNav.querySelectorAll("a").forEach((a) => a.addEventListener("click", closeMobileNav));
+
+  document.getElementById("artworksLoadMoreBtn").addEventListener("click", appendArtworksBatch);
+  document.getElementById("playLoadMoreBtn").addEventListener("click", appendPlayBatch);
 
   document.getElementById("backToTop").addEventListener("click", () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -650,11 +905,7 @@
 
   window.addEventListener("hashchange", handleRoute);
 
-  // Boot
+  // Boot (only mount the active view immediately for faster initial load)
   initSiteChrome();
-  renderHome();
-  renderArtworks();
-  renderPlay();
-  renderAbout();
   handleRoute();
 })();

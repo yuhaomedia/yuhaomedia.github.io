@@ -38,7 +38,7 @@ window.PORTFOLIO_DATA = {
     {
       "id": "work-mya94efe",
       "title": "生成枯山水 | Generating Karesansui",
-      "category": "VIDEO",
+      "category": "NEW YOUR CITY",
       "year": "2026",
       "featured": false,
       "cover": "assets/images/生成枯山水-work-mya94efe/cover-crop-82d2e9.webp",
@@ -47,9 +47,8 @@ window.PORTFOLIO_DATA = {
       "videoUrl": "",
       "summary": "作品资料更新中，敬请期待。\n\nProject details are currently being updated.",
       "specs": {
-        "Medium": "更新中 / Updating",
-        "Materials": "更新中 / Updating",
-        "Dimensions": "更新中 / Updating",
+        "Medium": "影像 / 数字雕塑 / Video & Digital sculpture",
+        "Duration": "00:03:00 LOOP",
         "Year": "2026"
       },
       "gallery": [
@@ -454,7 +453,7 @@ window.PORTFOLIO_DATA = {
       "hoverCover": "",
       "hoverVideo": "",
       "videoUrl": "",
-      "summary": "《雨夜安寝 GOOD NIGHT》系列装置作品。",
+      "summary": "《雨夜安寝 GOOD NIGHT》系列装置作品。\n\nProject details are currently being updated.",
       "specs": {
         "Medium": "影像装置 / Video Installation",
         "Materials": "不锈钢信报箱、显示屏",
@@ -481,7 +480,7 @@ window.PORTFOLIO_DATA = {
       "hoverCover": "",
       "hoverVideo": "",
       "videoUrl": "",
-      "summary": "《雨夜安寝 GOOD NIGHT》系列装置作品。",
+      "summary": "《雨夜安寝 GOOD NIGHT》系列装置作品。\n\nProject details are currently being updated.",
       "specs": {
         "Medium": "机械装置 / Kinetic Installation",
         "Materials": "不锈钢信报箱、风管机、塑料风车",
@@ -508,7 +507,7 @@ window.PORTFOLIO_DATA = {
       "hoverCover": "assets/images/三更-midnight/02-detail.webp",
       "hoverVideo": "",
       "videoUrl": "",
-      "summary": "《雨夜安寝 GOOD NIGHT》系列机械装置作品。",
+      "summary": "《雨夜安寝 GOOD NIGHT》系列机械装置作品。\n\nProject details are currently being updated.",
       "specs": {
         "Medium": "机械装置 / Kinetic Installation",
         "Materials": "不锈钢风琴罩、旧陶瓷摆件、工厂模型、机械装置",
@@ -539,7 +538,7 @@ window.PORTFOLIO_DATA = {
       "hoverCover": "",
       "hoverVideo": "",
       "videoUrl": "",
-      "summary": "《雨夜安寝 GOOD NIGHT》系列无线信号发射器装置：“本网络为天气网络，不提供稳定高速互联网服务”。",
+      "summary": "《雨夜安寝 GOOD NIGHT》系列无线信号发射器装置：“本网络为天气网络，不提供稳定高速互联网服务”。\n\nProject details are currently being updated.",
       "specs": {
         "Medium": "信号装置 / Wireless Signal Installation",
         "Materials": "无线信号发射器",
@@ -1074,5 +1073,10 @@ window.PORTFOLIO_DATA = {
       }
     ],
     "portraitSource": "assets/images/site/3b93a3118f3db2a0ac6e71a0eb20af9d.webp"
-  }
+  },
+  "categories": [
+    "NEW YOUR CITY",
+    "INSTALLATION",
+    "GOOD NIGHT 2026"
+  ]
 };

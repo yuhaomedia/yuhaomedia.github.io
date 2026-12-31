@@ -144,7 +144,7 @@ window.PORTFOLIO_DATA = {
       "title": "架空层坐标 | Stilt Floor Coordinates",
       "category": "INSTALLATION",
       "year": "2026",
-      "featured": true,
+      "featured": false,
       "cover": "assets/images/架空层坐标-stilt-floor-coordinates/cover-crop-953921.webp",
       "hoverCover": "assets/images/架空层坐标-stilt-floor-coordinates/hover-crop-df943c.webp",
       "hoverVideo": "",
@@ -726,11 +726,6 @@ window.PORTFOLIO_DATA = {
           "wide": false
         },
         {
-          "src": "assets/images/电话连接我们昨天与明天-telephone-connection/03-custom-host.webp",
-          "caption": "定制主机细节",
-          "wide": false
-        },
-        {
           "src": "assets/images/电话连接我们昨天与明天-telephone-connection/04-handset-detail.webp",
           "caption": "不锈钢听筒支架细节",
           "wide": false
@@ -743,7 +738,7 @@ window.PORTFOLIO_DATA = {
       "title": "恩远的天桥 | Crane, crane",
       "category": "NEW YOUR CITY",
       "year": "2022",
-      "featured": true,
+      "featured": false,
       "cover": "assets/images/恩远的天桥-crane-crane/01-cover-above.webp",
       "hoverCover": "assets/images/恩远的天桥-crane-crane/03-window.webp",
       "hoverVideo": "",
@@ -778,6 +773,11 @@ window.PORTFOLIO_DATA = {
           "src": "assets/images/恩远的天桥-crane-crane/04-poster.webp",
           "caption": "《恩远的天桥》海报",
           "wide": false
+        },
+        {
+          "src": "assets/images/恩远的天桥-crane-crane/预告mp4_20250613_021428882.webp",
+          "caption": "",
+          "wide": false
         }
       ]
     },
@@ -786,7 +786,7 @@ window.PORTFOLIO_DATA = {
       "title": "阈限时空 | Liminal Space",
       "category": "NEW YOUR CITY",
       "year": "2022",
-      "featured": false,
+      "featured": true,
       "cover": "assets/images/阈限时空-liminal-space/01-cover-still-01.webp",
       "hoverCover": "assets/images/阈限时空-liminal-space/02-still-02.webp",
       "hoverVideo": "",
@@ -826,7 +826,7 @@ window.PORTFOLIO_DATA = {
       "title": "地衣 | Lichen",
       "category": "NEW YOUR CITY",
       "year": "2022",
-      "featured": false,
+      "featured": true,
       "cover": "assets/images/地衣-lichen/01-cover.webp",
       "hoverCover": "assets/images/地衣-lichen/05-slice-04.webp",
       "hoverVideo": "",

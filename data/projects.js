@@ -72,7 +72,8 @@ window.PORTFOLIO_DATA = {
           "caption": "",
           "wide": true
         }
-      ]
+      ],
+      "coverSource": "assets/images/生成枯山水-work-mya94efe/微信图片_20261230152023_224_5.webp"
     },
     {
       "id": "stilt-floor-coordinates",
@@ -127,7 +128,9 @@ window.PORTFOLIO_DATA = {
           "caption": "信箱屏幕细节",
           "wide": true
         }
-      ]
+      ],
+      "coverSource": "assets/images/架空层坐标-stilt-floor-coordinates/01-cover.webp",
+      "hoverCoverSource": "assets/images/架空层坐标-stilt-floor-coordinates/07-screen-detail.webp"
     },
     {
       "id": "good-night-series",
@@ -211,7 +214,9 @@ window.PORTFOLIO_DATA = {
           "caption": "AI 生成“空椅子”屏幕局部细节",
           "wide": false
         }
-      ]
+      ],
+      "hoverCoverSource": "assets/images/架空层的两种等待-two-types-of-waiting/02-matrix.webp",
+      "coverSource": "assets/images/架空层的两种等待-two-types-of-waiting/01-cover.webp"
     },
     {
       "id": "dream-in-the-cabin",
@@ -255,7 +260,8 @@ window.PORTFOLIO_DATA = {
           "caption": "横向屏幕与塔身反射细节",
           "wide": false
         }
-      ]
+      ],
+      "coverSource": "assets/images/城市最高处-dream-in-the-cabin/01-cover.webp"
     },
     {
       "id": "former-garden",
@@ -460,7 +466,8 @@ window.PORTFOLIO_DATA = {
           "caption": "折叠 Fold · 不锈钢信报箱、显示屏 · 34 × 16 × 14 cm",
           "wide": true
         }
-      ]
+      ],
+      "coverSource": "assets/images/折叠-fold/01-cover.webp"
     },
     {
       "id": "wind",
@@ -486,7 +493,8 @@ window.PORTFOLIO_DATA = {
           "caption": "微风轻拂 Wind · 不锈钢信报箱、风管机、塑料风车 · 36 × 16 × 14 cm",
           "wide": true
         }
-      ]
+      ],
+      "coverSource": "assets/images/微风轻拂-wind/01-cover.webp"
     },
     {
       "id": "midnight",
@@ -516,7 +524,8 @@ window.PORTFOLIO_DATA = {
           "caption": "三更 Midnight · 导轨与陶瓷摆件细节",
           "wide": false
         }
-      ]
+      ],
+      "coverSource": "assets/images/三更-midnight/01-cover.webp"
     },
     {
       "id": "wireless-rain",
@@ -581,7 +590,8 @@ window.PORTFOLIO_DATA = {
           "caption": "交互观看视图",
           "wide": true
         }
-      ]
+      ],
+      "hoverCoverSource": "assets/images/伊昔的房间-where-there-use-to-be/02-exhibition-desk.webp"
     },
     {
       "id": "jade-tower-winter",
@@ -621,7 +631,8 @@ window.PORTFOLIO_DATA = {
           "caption": "投影展示现场 02",
           "wide": true
         }
-      ]
+      ],
+      "hoverCoverSource": "assets/images/翡翠楼冬天-jade-tower-winter/02-rotating-display.webp"
     },
     {
       "id": "telephone-connection",
@@ -660,7 +671,8 @@ window.PORTFOLIO_DATA = {
           "caption": "不锈钢听筒支架细节",
           "wide": false
         }
-      ]
+      ],
+      "coverSource": "assets/images/电话连接我们昨天与明天-telephone-connection/01-cover.webp"
     },
     {
       "id": "crane-crane",
@@ -1058,7 +1070,8 @@ window.PORTFOLIO_DATA = {
         "year": "Awards",
         "text": "第十四届北京国际电影节 AIGC 单元最佳视效奖 · MIT AI Filmmaking Hackathon Best Creative Usage of AI Award"
       }
-    ]
+    ],
+    "portraitSource": "assets/images/site/3b93a3118f3db2a0ac6e71a0eb20af9d.webp"
   },
   "categories": [
     "NEW YOUR CITY",
